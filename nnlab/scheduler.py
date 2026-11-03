@@ -117,6 +117,17 @@ def submit(spec_in: dict) -> dict:
             return _reply("rejected", spec, why="exploratory tool needs a literal TOOL dict and run(): " + "; ".join(probs))
     if spec["selftest"] and "def selftest(" not in tool_file.read_text():
         return _reply("rejected", spec, why=f"{tool_file.name} has no selftest(ctx)")
+    if spec["case"] and spec["parallel"] != "cpu" and not spec["selftest"]:
+        crec = core.read_json(core.ROOT / "cases" / spec["case"] / "case.json", {}) or {}
+        budget = crec.get("budget_forward_passes")
+        if budget is not None:
+            used = sum(1 for p in (core.ROOT / "cases" / spec["case"] / "jobs").glob("*.json")
+                       if (lambda j: j and j["spec"].get("parallel") != "cpu" and not j["spec"].get("selftest")
+                           and not j["spec"].get("replay_of"))(core.read_json(p)))
+            if used >= int(budget):
+                return _reply("rejected", spec, why=f"forward-pass budget exhausted: {used}/{budget} GPU jobs used in case "
+                                                    f"{spec['case']} (CPU jobs are not counted)")
+            spec["pass_index"] = used + 1
     model = spec["model"] or spec["args"].get("model")
     need_gb = spec["gpu_mem_gb"]
     if model:

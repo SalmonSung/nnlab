@@ -47,6 +47,18 @@ def last_boxed(text: str):
     return "".join(out) if depth == 0 else None
 
 
+def mv_correct(response: str, gold: str) -> bool:
+    """math-verify, as in the reference evaluation: the last boxed answer of the response vs the gold answer."""
+    from math_verify import parse, verify
+    b = last_boxed(response)
+    if b is None:
+        return False
+    try:
+        return bool(verify(parse("$" + str(gold) + "$"), parse("$" + b + "$")))
+    except Exception:
+        return False
+
+
 def norm_answer(s):
     if s is None:
         return None
@@ -182,7 +194,10 @@ def run(args, ctx):
             rec = {"global_index": mine[i][0], "id": r["id"], "sample": r["sample"], "n_tokens": n, "finish": fin,
                    "prompt_tokens": n_prompt, "pred": pred}
             if args.get("grade") and r.get("answer") is not None:
-                rec["correct"] = norm_answer(pred) == norm_answer(r["answer"])
+                if args.get("grader") == "math_verify":
+                    rec["correct"] = mv_correct(text, r["answer"])
+                else:
+                    rec["correct"] = norm_answer(pred) == norm_answer(r["answer"])
             if keep:
                 rec["text"] = text
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")

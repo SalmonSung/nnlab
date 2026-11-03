@@ -28,7 +28,8 @@ def case_dir(cid: str) -> Path:
 
 
 def new(slug: str, question: str, hypothesis: str = "", task: str = "", agent: dict | None = None,
-        blind_of: str | None = None, tags: list[str] | None = None, budget_gpu_hours: float | None = None) -> dict:
+        blind_of: str | None = None, tags: list[str] | None = None, budget_gpu_hours: float | None = None,
+        budget_forward_passes: int | None = None) -> dict:
     slug = re.sub(r"[^a-z0-9-]+", "-", slug.lower()).strip("-")[:40]
     cid = f"{core.now_iso()[:10].replace('-', '')}-{slug}"
     base, k = cid, 2
@@ -41,6 +42,7 @@ def new(slug: str, question: str, hypothesis: str = "", task: str = "", agent: d
     agent.setdefault("model_verified", None)
     rec = {"id": cid, "question": question, "hypothesis": hypothesis, "task": task, "agent": agent,
            "blind_of": blind_of, "tags": tags or [], "budget_gpu_hours": budget_gpu_hours,
+           "budget_forward_passes": budget_forward_passes,
            "created": core.now_iso(), "lib_version_at_open": core.lib_version(),
            "commit_at_open": core.head_commit()}
     core.write_json(d / "case.json", rec)

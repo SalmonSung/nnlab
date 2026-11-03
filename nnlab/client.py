@@ -128,9 +128,11 @@ class NNLab:
         return txt
 
     # -- cases ------------------------------------------------------------------------------------
-    def case_new(self, slug, question, hypothesis="", task="", tags=None, budget_gpu_hours=None, blind_of=None):
+    def case_new(self, slug, question, hypothesis="", task="", tags=None, budget_gpu_hours=None, blind_of=None,
+                 budget_forward_passes=None):
         d = {"slug": slug, "question": question, "hypothesis": hypothesis, "task": task, "agent": self.agent,
-             "tags": tags or [], "budget_gpu_hours": budget_gpu_hours, "blind_of": blind_of}
+             "tags": tags or [], "budget_gpu_hours": budget_gpu_hours, "blind_of": blind_of,
+             "budget_forward_passes": budget_forward_passes}
         return self.cli(self.default_host, "case", "new", "--b64", self._enc(d), intent="nnlab case new")
 
     def note(self, cid, text):
