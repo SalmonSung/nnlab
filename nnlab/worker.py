@@ -49,8 +49,10 @@ class Ctx:
         return [(i, x) for i, x in enumerate(seq) if i % self.num_shards == self.shard_index]
 
     def shard_dirs(self):
-        return sorted((self.job_dir / "shards").glob("*"), key=lambda p: int(p.name)) \
-            if (self.job_dir / "shards").exists() else [self.out_dir]
+        """Where run() wrote its per-worker output: shards/<i> in shard mode, out/ otherwise."""
+        if self.plan["mode"] != "shard":
+            return [self.final_dir]
+        return sorted((p for p in (self.job_dir / "shards").glob("*") if p.is_dir()), key=lambda p: int(p.name))
 
     # environment helpers ---------------------------------------------------------------
     @property
