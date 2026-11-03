@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+import os
 import importlib.util
 import json
 import sys
@@ -90,7 +91,20 @@ class Ctx:
         self._counters = c
 
 
+def _triton_env() -> None:
+    """Triton 3.7 compiles Blackwell (sm_120) kernels with its bundled ptxas-blackwell (CUDA 13.1). The node
+    driver 575 only supports CUDA 12.9, so the resulting cubin segfaults in cuModuleLoadData (seen with vLLM's
+    Gated-DeltaNet kernels on athena5). Point Triton at the node's CUDA 12.9 ptxas and use a separate cache so
+    kernels built by the 13.1 ptxas are never reused."""
+    p129 = "/usr/local/cuda-12.9/bin/ptxas"
+    if os.path.exists(p129):
+        os.environ.setdefault("TRITON_PTXAS_BLACKWELL_PATH", p129)
+        os.environ.setdefault("TRITON_PTXAS_PATH", p129)
+        os.environ.setdefault("TRITON_CACHE_DIR", f"/tmp/{os.environ.get('USER', 'u')}/triton_cache_ptxas129")
+
+
 def main(job_dir: str, shard: int, n: int) -> int:
+    _triton_env()
     jd = Path(job_dir)
     spec, plan = core.read_json(jd / "spec.json"), core.read_json(jd / "plan.json")
     t0 = time.time()
