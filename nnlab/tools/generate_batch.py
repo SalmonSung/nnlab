@@ -233,7 +233,7 @@ def merge(args, ctx):
     m = {"n": n, "backend": args.get("backend", "hf"), "max_new_tokens": args.get("max_new_tokens", 1024),
          "mean_tokens": round(float(np.mean([r["n_tokens"] for r in rows])), 1) if n else None,
          "cut_share": round(sum(r["finish"] == "length" for r in rows) / n, 4) if n else None,
-         "answered_share": round(sum(r["pred"] is not None for r in rows) / n, 4) if n and args.get("extract") else None}
+         "answered_share": round(sum(bool(r["pred"]) for r in rows) / n, 4) if n and args.get("extract") else None}
     g = [r["correct"] for r in rows if "correct" in r]
     if g:
         m["accuracy"] = round(float(np.mean(g)), 4)
