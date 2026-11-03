@@ -169,7 +169,9 @@ def main(argv=None):
                           "task": rec["task"], "final": cases.final(cid), "agent": rec["agent"]})
         return _out({"probe_pack": packs})
     if a.cmd == "sync":
-        core.git("add", "cases", "telemetry", "lessons", "reports", "reviews", "LIBRARY.md")
+        (core.ROOT / "LIBRARY.md").write_text(library.render_library())
+        core.git("add", "--", *[p for p in ("cases", "telemetry", "lessons", "reports", "reviews", "LIBRARY.md")
+                                if (core.ROOT / p).exists()])
         if core.git("diff", "--cached", "--name-only"):
             core.git("commit", "-m", a.message)
         return _out({"commit": core.head_commit()})
