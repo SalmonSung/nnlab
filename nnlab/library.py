@@ -185,6 +185,37 @@ def branch_new(slug: str) -> dict:
     return {"worktree": str(wt), "branch": f"agent/{slug}", "existed": False}
 
 
+def branch_put(slug: str, rel: str, text: str, append: bool = False) -> dict:
+    wt = (core.WT / slug).resolve()
+    p = (wt / rel).resolve()
+    if not str(p).startswith(str(wt)) or "/.git" in str(p):
+        raise ValueError("path escapes the worktree")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with open(p, "a" if append else "w") as f:
+        f.write(text)
+    return {"ok": True, "path": str(p), "bytes": p.stat().st_size}
+
+
+def branch_commit(slug: str, message: str, author: str) -> dict:
+    wt = core.WT / slug
+    core.git("add", "-A", cwd=wt)
+    if not core.git("diff", "--cached", "--name-only", cwd=wt):
+        return {"ok": False, "why": "nothing to commit"}
+    core.git("-c", f"user.name={author}", "commit", "-m", message, cwd=wt)
+    return {"ok": True, "commit": core.head_commit(wt)}
+
+
+def lesson_adopt(ids: list[str], version: str) -> dict:
+    ls = lessons()
+    for l in ls:
+        if l["id"] in ids:
+            l["status"] = f"adopted:{version}"
+    p = core.ROOT / LESSONS
+    p.write_text("".join(json.dumps(l, ensure_ascii=False) + "\n" for l in ls))
+    render_lessons()
+    return {"adopted": [l["id"] for l in ls if l["id"] in ids], "version": version}
+
+
 def branch_check(slug: str) -> dict:
     wt = core.WT / slug
     changed = core.git("diff", "--name-only", f"{core.MAIN}...agent/{slug}").splitlines() + \

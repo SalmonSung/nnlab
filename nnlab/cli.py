@@ -57,10 +57,15 @@ def main(argv=None):
     s = sub.add_parser("lesson"); ls = s.add_subparsers(dest="sub", required=True)
     l = ls.add_parser("add"); l.add_argument("--b64", required=True)
     ls.add_parser("list")
+    l = ls.add_parser("adopt"); l.add_argument("version"); l.add_argument("ids", nargs="+")
     s = sub.add_parser("branch"); bs = s.add_subparsers(dest="sub", required=True)
     b = bs.add_parser("new"); b.add_argument("slug")
     b = bs.add_parser("check"); b.add_argument("slug")
     b = bs.add_parser("merge"); b.add_argument("slug"); b.add_argument("--reviewer", required=True)
+    b = bs.add_parser("put"); b.add_argument("slug"); b.add_argument("rel"); b.add_argument("--b64", required=True)
+    b.add_argument("--append", action="store_true")
+    b = bs.add_parser("commit"); b.add_argument("slug"); b.add_argument("--message", required=True)
+    b.add_argument("--author", default="nnlab analyst")
     s = sub.add_parser("probe-pack"); s.add_argument("cases", nargs="+")
     s = sub.add_parser("sync"); s.add_argument("--message", default="data sync")
     a = ap.parse_args(argv)
@@ -143,12 +148,18 @@ def main(argv=None):
     if a.cmd == "lesson":
         if a.sub == "add":
             return _out(library.lesson_add(**json.loads(base64.b64decode(a.b64).decode())))
+        if a.sub == "adopt":
+            return _out(library.lesson_adopt(a.ids, a.version))
         return _out({"lessons": library.lessons()})
     if a.cmd == "branch":
         if a.sub == "new":
             return _out(library.branch_new(a.slug))
         if a.sub == "check":
             return _out(library.branch_check(a.slug))
+        if a.sub == "put":
+            return _out(library.branch_put(a.slug, a.rel, base64.b64decode(a.b64).decode(), a.append))
+        if a.sub == "commit":
+            return _out(library.branch_commit(a.slug, a.message, a.author))
         return _out(library.branch_merge(a.slug, a.reviewer))
     if a.cmd == "probe-pack":
         packs = []

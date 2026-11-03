@@ -153,6 +153,27 @@ class NNLab:
             r["submit_with"] = {"script": r["path"]}
         return r
 
+    # -- library branches (proposing a tool for the shared library) ----------------------------------
+    def branch_new(self, slug):
+        return self.cli(self.default_host, "branch", "new", slug, intent="nnlab branch new")
+
+    def branch_put(self, slug, rel, text):
+        data, step, r = text.encode(), 60000, None
+        for i in range(0, max(len(data), 1), step):
+            r = self.cli(self.default_host, "branch", "put", slug, rel, "--b64",
+                         _b64.b64encode(data[i:i + step]).decode(), *(["--append"] if i else []), intent="nnlab branch put")
+        return r
+
+    def branch_commit(self, slug, message):
+        return self.cli(self.default_host, "branch", "commit", slug, "--message", message,
+                        "--author", f"nnlab analyst ({self.agent.get('model_self')})", intent="nnlab branch commit")
+
+    def branch_check(self, slug):
+        return self.cli(self.default_host, "branch", "check", slug, intent="nnlab branch check")
+
+    def lessons(self):
+        return self.cli(self.default_host, "lesson", "list", intent="nnlab lessons")["lessons"]
+
     def show(self, cid):
         return self.cli(self.default_host, "case", "show", cid, intent="nnlab case show")
 
