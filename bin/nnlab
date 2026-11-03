@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# nnlab entry point. Core is stdlib-only; tools run under $NNLAB_PY (default ~/venvs/jlens).
+set +e
+NNLAB_ROOT="${NNLAB_ROOT:-$HOME/nnlab}"
+PY="${NNLAB_PY:-$HOME/venvs/jlens/bin/python}"
+[ -x "$PY" ] || PY=/usr/bin/python3
+PYTHONPATH="$NNLAB_ROOT" exec "$PY" -m nnlab.cli "$@"
