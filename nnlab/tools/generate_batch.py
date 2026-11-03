@@ -144,7 +144,20 @@ def _gen_hf(args, ctx, rows):
     return out
 
 
+def _vllm_env():
+    """FlashInfer kernels are not available on these nodes (no flashinfer-cubin, no nvcc on PATH), yet vLLM
+    still picks the FlashInfer top-p/top-k sampler and the engine dies at start-up (seen on athena5).
+    Use the PyTorch sampler instead."""
+    import os
+    os.environ.setdefault("VLLM_USE_FLASHINFER_SAMPLER", "0")
+    for c in ("/usr/local/cuda-12.9", "/usr/local/cuda"):
+        if os.path.isdir(c + "/bin"):
+            os.environ.setdefault("CUDA_HOME", c)
+            break
+
+
 def _gen_vllm(args, ctx, rows):
+    _vllm_env()
     from vllm import LLM, SamplingParams
     from nnlab.tools import _hf
     path = args.get("edit_dir") or str(_hf.model_path(args["model"]))
@@ -237,6 +250,7 @@ def selftest(ctx):
     import torch
     from nnlab.tools import _hf
     if ctx.args.get("backend") == "vllm":
+        _vllm_env()
         from vllm import LLM, SamplingParams
         name = ctx.args.get("model", "qwen3.5-0.8b")
         texts = ["The quick brown fox jumps over the lazy dog because", "def fib(n):\n    return n if n < 2 else"]
