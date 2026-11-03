@@ -75,8 +75,10 @@ def start(cid: str, at: str = "pinned", only_jobs: list[str] | None = None, agen
         spec["lib_ref"] = j["plan"]["commit"] if at == "pinned" else None
         if spec.get("script"):
             spec["script"] = str(core.RUNS / j["job"] / "code" / Path(j["plan"]["tool_path"]).name)
+        if j["plan"]["mode"] == "shard":           # same shard count -> same batch composition per worker
+            spec["gpus"] = spec["min_gpus"] = len(j["plan"]["gpus"])
         r = scheduler.submit(spec)
-        items.append({"orig": j["job"], "tool": j["plan"]["tool"], "submit": r})
+        items.append({"orig": j["job"], "tool": j["plan"]["tool"], "submit": r, "spec": spec})
     rec = {"rid": rid, "case": cid, "at": at, "host": here, "items": items, "skipped": skipped,
            "started": core.now_iso()}
     core.write_json(cases.case_dir(cid) / "replays" / f"{rid}.json", rec)
@@ -90,9 +92,13 @@ def check(cid: str, rid: str, rtol: float = 1e-4, atol: float = 1e-6) -> dict:
         raise FileNotFoundError(p)
     pending = []
     for it in rec["items"]:
+        if it["submit"].get("status") == "busy" and it.get("spec"):   # retry items that found no free GPU
+            it["submit"] = scheduler.submit(it["spec"])
         new = it["submit"].get("job")
         if not new:
-            it["result"] = {"reproduced": None, "why": f"replay not launched: {it['submit'].get('status')}"}
+            it["result"] = {"reproduced": None, "why": f"replay not launched yet: {it['submit'].get('status')} "
+                                                       f"{it['submit'].get('why', '')}; run replay check again later"}
+            pending.append(it["orig"])
             continue
         st = scheduler.status(new)
         if st["state"] == "running":
