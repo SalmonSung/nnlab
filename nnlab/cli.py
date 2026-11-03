@@ -87,6 +87,8 @@ def main(argv=None):
         if a.cmd == "ls":
             return _out({"path": str(p), "entries": sorted(
                 [str(q.relative_to(p)) + ("/" if q.is_dir() else f" {q.stat().st_size}") for q in p.rglob("*")])[:500]})
+        if not p.exists():
+            return _out({"error": f"no such file: {p}"})
         size = p.stat().st_size
         with open(p, "rb") as f:
             f.seek(a.offset)
