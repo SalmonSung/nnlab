@@ -134,6 +134,9 @@ class NNLab:
                 break
             buf += chunk
             off += len(chunk)
+        if size is not None and size > max_bytes:
+            raise ValueError(f"{rel} is {size} bytes > max_bytes={max_bytes}; pass max_bytes={size} to read it all "
+                             "(nothing returned rather than a silently truncated file)")
         # Binary files come back as bytes (never decode with errors="replace": that silently corrupts them).
         if rel.endswith(_BINARY_EXT):
             return buf
