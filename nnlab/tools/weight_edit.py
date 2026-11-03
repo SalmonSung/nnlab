@@ -122,21 +122,34 @@ def edit_model(model, edits, protect=()):
 
 def run(args, ctx):
     src = args.get("base_edit_dir")
+    save_dtype = _hf.DTYPES[args.get("dtype", "bfloat16")]
     model, tok = _hf.load(args["model"], "float32", ctx.device, src)
+    names = {op["param"] for op in args["edits"]}
+    params = dict(model.named_parameters())
+    orig_saved = {n: params[n].detach().to(save_dtype).cpu().clone() for n in names if n in params}
     manifest = edit_model(model, args["edits"], tuple(args.get("protect", [])))
+    model.to(save_dtype)
+    params = dict(model.named_parameters())
+    for n, before in orig_saved.items():           # what actually changes in the SAVED dtype
+        after = params[n].detach().cpu()
+        manifest[n]["changed_entries_saved"] = int((after != before).sum())
+        manifest[n]["sha256_before_saved"] = _sha(before)
+        manifest[n]["sha256_after_saved"] = _sha(after)
+        manifest[n]["saved_dtype"] = str(save_dtype).replace("torch.", "")
     out = ctx.final_dir / "model"
-    model.to(_hf.DTYPES[args.get("dtype", "bfloat16")]).save_pretrained(out)
+    model.save_pretrained(out)
     orig = _hf.model_path(args["model"])
     for f in orig.iterdir():                     # tokenizer, chat template, configs the loader needs
         if f.is_file() and not f.name.endswith(".safetensors") and "safetensors.index" not in f.name \
-                and not (out / f.name).exists():
+                and f.name != "NNLAB_MANIFEST.json" and not (out / f.name).exists():
             shutil.copy2(f, out / f.name)
     n_total = sum(p.numel() for p in model.parameters())
     ctx.save_json("manifest.json", {"base_model": args["model"], "base_edit_dir": src, "tensors": manifest,
-                                    "changed_entries_total": sum(r["changed_entries"] for r in manifest.values()),
-                                    "share_of_all_weights": sum(r["changed_entries"] for r in manifest.values()) / n_total},
+                                    "changed_entries_total_fp64_math": sum(r["changed_entries"] for r in manifest.values()),
+                                    "changed_entries_total_saved": sum(r.get("changed_entries_saved", 0) for r in manifest.values()),
+                                    "share_of_all_weights_saved": sum(r.get("changed_entries_saved", 0) for r in manifest.values()) / n_total},
                   final=True)
-    ctx.save_json("metrics.json", {p: {"changed_entries": r["changed_entries"], "rel_delta": round(r["rel_delta"], 6)}
+    ctx.save_json("metrics.json", {p: {"changed_entries_saved": r.get("changed_entries_saved"), "rel_delta": round(r["rel_delta"], 6)}
                                    for p, r in manifest.items()}, final=True)
 
 
