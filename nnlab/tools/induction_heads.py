@@ -93,5 +93,5 @@ def selftest(ctx):
     sr, _ = scores(rnd, tok, 16, 50, 0, 8)
     res = {"top5": top5, "top5_scores": [round(float(s), 4) for s, _, _ in flat[:5]],
            "overlap_with_literature": sorted(set(top5) & lit), "random_init_max": round(float(np.nanmax(sr)), 4)}
-    res["pass"] = len(set(top5) & lit) >= 3 and flat[0][0] > 0.4 and np.nanmax(sr) < 0.2
+    res["pass"] = bool(len(set(top5) & lit) >= 3 and flat[0][0] > 0.4 and np.nanmax(sr) < 0.2)
     return res

@@ -72,7 +72,7 @@ def main(job_dir: str) -> int:
           "launcher_pid": os.getpid(), "counters": counters, "labels": labels, "throughput": thr,
           "worker_wall_s": worker_walls}
     if selftest is not None:
-        st["selftest_pass"] = bool(selftest.get("pass"))
+        st["selftest_pass"] = selftest.get("pass") is True   # strict: a string "False" must not count as a pass
     core.write_json(jd / "status.json", st)
     gpus.release(plan["gpus"], plan["job"])
     telemetry.emit("job_end", job=plan["job"], tool=plan["tool"], tool_version=plan.get("tool_version"),

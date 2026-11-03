@@ -70,12 +70,13 @@ def merge(args, ctx):
 
 
 def selftest(ctx):
-    """Known answers on a planted matrix W = 10 u v^T + 0.01 noise (512 x 256): top singular value ~ 10,
-    effective rank close to 1, and ~100% of the energy along u (output side) and v (input side)."""
+    """Known answers on a planted matrix W = 10 u v^T + 0.001 noise (512 x 256). The noise carries
+    0.001^2 * 131072 = 0.13 of squared norm against 100 for the signal, so: top singular value ~ 10,
+    effective rank < 1.1, and > 99% of the energy along u (output side) and v (input side)."""
     g = torch.Generator().manual_seed(1)
     u, v = torch.randn(512, generator=g), torch.randn(256, generator=g)
     u, v = u / u.norm(), v / v.norm()
-    W = 10 * torch.outer(u, v) + 0.01 * torch.randn(512, 256, generator=g)
+    W = 10 * torch.outer(u, v) + 0.001 * torch.randn(512, 256, generator=g)
     r = matrix_stats(W, 4, {"u": u, "v": v})
     ok = abs(r["top_sv"][0] - 10) < 0.1 and r["eff_rank"] < 1.1 and r["along"]["u:out"] > 0.99 and r["along"]["v:in"] > 0.99
     return {"top_sv": r["top_sv"], "eff_rank": r["eff_rank"], "along": r["along"], "pass": bool(ok)}
