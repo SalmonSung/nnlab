@@ -117,14 +117,14 @@ def selftest(ctx):
             continue
         model, tok = _hf.load(name, "float32", "cuda")
         identical_pairs = [
-            ["The sky turned a deep shade of orange at dusk.", "The sky turned a deep shade of orange at dusk."],
-            ["Researchers published their findings in a peer reviewed journal.",
-             "Researchers published their findings in a peer reviewed journal."],
+            ["The sky turned a deep shade of orange at", "The sky turned a deep shade of orange at"],
+            ["Researchers published their findings in a peer reviewed",
+             "Researchers published their findings in a peer reviewed"],
         ]
         different_pairs = [
-            ["The sky turned a deep shade of orange at dusk.", "The engine failed during the final test flight."],
-            ["Researchers published their findings in a peer reviewed journal.",
-             "The bakery closed early because of a power outage."],
+            ["The sky turned a deep shade of orange at", "The engine failed during the final test"],
+            ["Researchers published their findings in a peer reviewed",
+             "The bakery closed early because of a power"],
         ]
         cos_id = _cosine_for_pairs(model, tok, identical_pairs, 512, 4)
         cos_diff = _cosine_for_pairs(model, tok, different_pairs, 512, 4)
