@@ -98,6 +98,7 @@ def run(args, ctx):
             np.savez(ctx.out_dir / f"{s}.npz", **{str(g): a for g, a in zip(idx, out[s])})
         else:
             np.save(ctx.out_dir / f"{s}.npy", np.stack(out[s]) if out[s] else np.zeros((0,)))
+    ctx.report(tokens_in=int(sum(ntok)), items=len(idx))
     ctx.save_json("index.json", {"global_index": idx, "ids": [x["id"] for _, x in mine], "n_tokens": ntok,
                                  "layers": layer_ids, "sites": sites, "pool": pool, "layer_kinds": _hf.layer_kinds(model)})
 

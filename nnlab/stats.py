@@ -155,8 +155,8 @@ def compute(by: str | None = None) -> dict:
             "lessons_by_source_model": dict(lessons),
             "throughput": [{"tool": k[0], "gpu_type": k[1], "backend": k[2], "model": k[3] or None, "jobs": v["jobs"],
                             "tokens_out": v["tokens_out"], "tokens_in": v["tokens_in"],
-                            "gen_tok_per_s_per_gpu": round(v["tokens_out"] / v["gpu_s"], 1) if v["gpu_s"] else None,
-                            "read_tok_per_s_per_gpu": round(v["tokens_in"] / v["gpu_s"], 1) if v["gpu_s"] else None,
+                            "gen_tok_per_s_per_gpu": round(v["tokens_out"] / v["gpu_s"], 1) if v["gpu_s"] and v["tokens_out"] else None,
+                            "read_tok_per_s_per_gpu": round(v["tokens_in"] / v["gpu_s"], 1) if v["gpu_s"] and v["tokens_in"] else None,
                             "pure_gen_tok_per_s_per_gpu": round(v["tok_gen_timed"] / v["gen_s"], 1) if v["gen_s"] else None}
                            for k, v in sorted(thr.items(), key=lambda kv: str(kv[0]))]}
 
