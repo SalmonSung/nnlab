@@ -22,7 +22,7 @@ WEIGHTS = Path(os.environ.get("NNLAB_WEIGHTS", SCRATCH / "weights"))
 PY = os.environ.get("NNLAB_PY", str(HOME / "venvs/jlens/bin/python"))          # transformers stack
 PY_VLLM = os.environ.get("NNLAB_PY_VLLM", str(HOME / "venvs/vllm-cu129/bin/python"))  # vLLM 0.32.0+cu129: drivers are CUDA 12.9  # vLLM stack (generation)
 
-HOSTS = ("athena4", "athena5")
+HOSTS = ("athena4", "athena5", "athena6")
 DEFAULT_HOST = "athena4"
 MAIN = "main"
 PARALLEL_MODES = ("shard", "single", "multi", "cpu")

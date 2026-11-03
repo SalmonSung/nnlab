@@ -19,7 +19,7 @@ import json as _json
 import shlex as _shlex
 import time as _time
 
-NNLAB_HOSTS = ("athena4", "athena5")
+NNLAB_HOSTS = ("athena4", "athena5", "athena6")
 NNLAB_BIN = "~/nnlab/bin/nnlab"
 
 
