@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import base64
 import json
 import os
@@ -27,6 +28,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="nnlab")
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("submit"); s.add_argument("--b64"); s.add_argument("--json"); s.add_argument("--file")
+    s = sub.add_parser("stage"); s.add_argument("name"); s.add_argument("--b64", required=True)
+    s.add_argument("--append", action="store_true")
     s = sub.add_parser("status"); s.add_argument("job")
     s = sub.add_parser("cancel"); s.add_argument("job")
     sub.add_parser("gpus")
@@ -72,6 +75,15 @@ def main(argv=None):
 
     if a.cmd == "submit":
         return _out(scheduler.submit(_spec(a)))
+    if a.cmd == "stage":   # large submit specs travel in chunks (ssh argument limit), then `submit --file`
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+", a.name):
+            return _out({"error": "bad stage name"})
+        d = core.RUNS / "_staging"
+        d.mkdir(parents=True, exist_ok=True)
+        f = d / a.name
+        with open(f, "ab" if a.append else "wb") as fh:
+            fh.write(base64.b64decode(a.b64))
+        return _out({"ok": True, "path": str(f), "size": f.stat().st_size})
     if a.cmd == "status":
         return _out(scheduler.status(a.job))
     if a.cmd == "cancel":

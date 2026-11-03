@@ -15,6 +15,8 @@ Then:
     nn.case_new(...), nn.note(cid, text), nn.put(cid, "results/summary.md", text), nn.put_tool(cid, "x.py", src)
 """
 import base64 as _b64
+import uuid as _uuid
+_BINARY_EXT = (".npy", ".npz", ".pt", ".pth", ".safetensors", ".bin", ".pkl", ".gz", ".png", ".parquet")
 import json as _json
 import shlex as _shlex
 import time as _time
@@ -79,7 +81,17 @@ class NNLab:
                 "min_gpus": min_gpus, "host": node, "model": model, "case": case, "gpu_mem_gb": gpu_mem_gb,
                 "est_minutes": est_minutes, "cpus": cpus, "branch": branch, "lib_ref": lib_ref,
                 "selftest": selftest, "agent": self.agent, "note": note}
-        r = self.cli(node, "submit", "--b64", self._enc(spec), intent=f"nnlab submit {tool or script}")
+        enc = self._enc(spec)
+        if len(enc) <= 60000:
+            r = self.cli(node, "submit", "--b64", enc, intent=f"nnlab submit {tool or script}")
+        else:   # large args (e.g. thousands of texts): stage the spec on NFS in chunks, then submit --file
+            raw, name, st = _json.dumps(spec).encode(), f"spec-{_uuid.uuid4().hex}.json", None
+            for i in range(0, len(raw), 45000):
+                st = self.cli(node, "stage", name, "--b64", _b64.b64encode(raw[i:i + 45000]).decode(),
+                              *(["--append"] if i else []), intent="nnlab stage spec")
+                if not st.get("ok"):
+                    return {"status": "rejected", "why": f"staging the spec failed: {st}"}
+            r = self.cli(node, "submit", "--file", st["path"], intent=f"nnlab submit {tool or script}")
         if r.get("status") != "launched":
             r["other_hosts"] = {}
             for h in NNLAB_HOSTS:
@@ -122,7 +134,13 @@ class NNLab:
                 break
             buf += chunk
             off += len(chunk)
-        txt = buf.decode(errors="replace")
+        # Binary files come back as bytes (never decode with errors="replace": that silently corrupts them).
+        if rel.endswith(_BINARY_EXT):
+            return buf
+        try:
+            txt = buf.decode("utf-8")
+        except UnicodeDecodeError:
+            return buf
         if as_json or (as_json is None and rel.endswith(".json")):
             return _json.loads(txt)
         return txt
