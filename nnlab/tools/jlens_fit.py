@@ -102,7 +102,10 @@ def _manual_rows(model, ids, blocks, src_layers, tgt, dims, skip_first=16):
     acts, hs = {}, []
     def mk(i):
         def hook(mod, inp, out):
-            acts[i] = out if torch.is_tensor(out) else out[0]
+            t = out if torch.is_tensor(out) else out[0]
+            if i in src_layers and not t.requires_grad:   # jlens.from_hf freezes the parameters
+                t.requires_grad_(True)
+            acts[i] = t
         return hook
     for i in set(src_layers) | {tgt}:
         hs.append(blocks[i].register_forward_hook(mk(i)))
