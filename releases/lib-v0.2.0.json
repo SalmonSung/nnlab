@@ -1,0 +1,78 @@
+{
+ "tag": "lib-v0.2.0",
+ "version": "0.2.0",
+ "previous": null,
+ "date": "2026-11-03T15:32:50+09:00",
+ "notes": "First tagged release. Initial toolkit (activation_capture, logit_lens, induction_heads, generate_batch with HF/vLLM, weight_edit, weight_stats) plus J-lens tools jlens_fit and jlens_validate (candidate; selftests pass on Qwen3.5-0.8B on athena6, GPT-2 part pending on athena4/5). Fixes since the harness test: Blackwell ptxas, node-local JIT caches, binary-safe nn.read, staged large specs, answered_share.",
+ "added": [
+  "activation_capture",
+  "generate_batch",
+  "induction_heads",
+  "jlens_fit",
+  "jlens_validate",
+  "logit_lens",
+  "weight_edit",
+  "weight_stats"
+ ],
+ "changed": [],
+ "removed": [],
+ "deprecated": [],
+ "details": {
+  "activation_capture": {
+   "version": "0.1.0",
+   "tier": "candidate",
+   "purpose": "Teacher-forced pass over texts; saves pooled residual / MLP-out / mixer-out / MLP-activation vectors per layer",
+   "added_for": "initial toolkit (2026-11-03): building block for probes, directions and contrasts",
+   "author_model": "claude-opus-5-5 (lead)"
+  },
+  "generate_batch": {
+   "version": "0.1.0",
+   "tier": "candidate",
+   "purpose": "Sampled generation for many prompts x samples (chat template, thinking on/off); records length, finish reason, optional boxed-answer grading",
+   "added_for": "initial toolkit (2026-11-03): behavioural readout for any edit or model comparison",
+   "author_model": "claude-opus-5-5 (lead)"
+  },
+  "induction_heads": {
+   "version": "0.1.0",
+   "tier": "candidate",
+   "purpose": "Induction (copying) score of every softmax-attention head on repeated random token sequences",
+   "added_for": "initial toolkit (2026-11-03): locate copying heads; known-answer check of attention readout",
+   "author_model": "claude-opus-5-5 (lead)"
+  },
+  "jlens_fit": {
+   "version": "0.1.0",
+   "tier": "candidate",
+   "purpose": "Fit a Jacobian lens (J-lens) with the production recipe: fp32, 1,000 x 128-token WikiText passages, chosen target layer; writes the full lens and two disjoint halves for the noise floor.",
+   "added_for": "Qwen3.5-0.8B production lens (case 20261103-jlens-qwen35-production); promoted from that case's exploratory tool on the user's request.",
+   "author_model": "claude-opus-5-5 (lead)"
+  },
+  "jlens_validate": {
+   "version": "0.1.0",
+   "tier": "candidate",
+   "purpose": "Validate a fitted J-lens: pass@k of intermediate answers (J-lens vs logit lens) on Anthropic's six lens-eval sets, per-layer top-10 rate, qualitative top-5 readouts.",
+   "added_for": "Qwen3.5-0.8B production lens (case 20261103-jlens-qwen35-production); same eval as the Qwen3 family (jl_merge_eval2.py), promoted on the user's request.",
+   "author_model": "claude-opus-5-5 (lead)"
+  },
+  "logit_lens": {
+   "version": "0.1.0",
+   "tier": "candidate",
+   "purpose": "Decode every layer's residual through final norm + unembedding; top-k tokens and target log-prob/rank per layer",
+   "added_for": "initial toolkit (2026-11-03): where in depth a token becomes readable",
+   "author_model": "claude-opus-5-5 (lead)"
+  },
+  "weight_edit": {
+   "version": "0.1.0",
+   "tier": "candidate",
+   "purpose": "Apply explicit weight edits (project out a direction, scale/zero rows or columns, add a delta, set a tensor) and save a loadable edited model with a hash manifest",
+   "added_for": "initial toolkit (2026-11-03): causal tests by direct weight edits, no training",
+   "author_model": "claude-opus-5-5 (lead)"
+  },
+  "weight_stats": {
+   "version": "0.1.0",
+   "tier": "candidate",
+   "purpose": "Per-matrix statistics without running the model: norms, top singular values, effective rank, and how much of each matrix lies along given directions",
+   "added_for": "initial toolkit (2026-11-03): read structure directly from the weights",
+   "author_model": "claude-opus-5-5 (lead)"
+  }
+ }
+}
