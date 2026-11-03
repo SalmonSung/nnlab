@@ -61,7 +61,7 @@ def compute(by: str | None = None) -> dict:
     submits = collections.defaultdict(collections.Counter)
     reject_why = collections.Counter()
     replays = collections.defaultdict(lambda: [0, 0])
-    thr = collections.defaultdict(lambda: {"jobs": 0, "tokens_out": 0, "tokens_in": 0, "gpu_s": 0.0})
+    thr = collections.defaultdict(lambda: {"jobs": 0, "tokens_out": 0, "tokens_in": 0, "gpu_s": 0.0, "gen_s": 0.0, "tok_gen_timed": 0})
     for e in evs:
         k = e.get("kind")
         if k == "job_end":
@@ -88,6 +88,9 @@ def compute(by: str | None = None) -> dict:
                 T["tokens_out"] += c.get("tokens_out", 0)
                 T["tokens_in"] += c.get("tokens_in", 0)
                 T["gpu_s"] += (e.get("wall_s") or 0) * max(e.get("n_gpus") or 1, 1)
+                if c.get("gen_seconds"):          # summed over shards = GPU-seconds spent generating
+                    T["gen_s"] += c["gen_seconds"]
+                    T["tok_gen_timed"] += c.get("tokens_out", 0)
             t["walls"].append(e.get("wall_s") or 0)
             t["hosts"][e.get("host")] += 1
             if by:
@@ -153,7 +156,8 @@ def compute(by: str | None = None) -> dict:
             "throughput": [{"tool": k[0], "gpu_type": k[1], "backend": k[2], "model": k[3] or None, "jobs": v["jobs"],
                             "tokens_out": v["tokens_out"], "tokens_in": v["tokens_in"],
                             "gen_tok_per_s_per_gpu": round(v["tokens_out"] / v["gpu_s"], 1) if v["gpu_s"] else None,
-                            "read_tok_per_s_per_gpu": round(v["tokens_in"] / v["gpu_s"], 1) if v["gpu_s"] else None}
+                            "read_tok_per_s_per_gpu": round(v["tokens_in"] / v["gpu_s"], 1) if v["gpu_s"] else None,
+                            "pure_gen_tok_per_s_per_gpu": round(v["tok_gen_timed"] / v["gen_s"], 1) if v["gen_s"] else None}
                            for k, v in sorted(thr.items(), key=lambda kv: str(kv[0]))]}
 
 
@@ -174,11 +178,11 @@ def to_markdown(s: dict) -> str:
     L += ["", "## Token throughput (tokens per GPU-second, finished jobs)", ""]
     if s.get("throughput"):
         bm = s["by"] == "model"
-        L += ["| tool | GPU type | backend | " + ("model | " if bm else "") + "jobs | generated tok | read tok | gen tok/s/GPU | read tok/s/GPU |",
-              "|---|---|---|" + ("---|" if bm else "") + "---:|---:|---:|---:|---:|"]
+        L += ["| tool | GPU type | backend | " + ("model | " if bm else "") + "jobs | generated tok | read tok | gen tok/s/GPU (end to end) | gen tok/s/GPU (generation only) | read tok/s/GPU |",
+              "|---|---|---|" + ("---|" if bm else "") + "---:|---:|---:|---:|---:|---:|"]
         for r in s["throughput"]:
             L.append(f"| {r['tool']} | {r['gpu_type']} | {r['backend']} | " + (f"{r['model']} | " if bm else "") +
-                     f"{r['jobs']} | {r['tokens_out']} | {r['tokens_in']} | {r['gen_tok_per_s_per_gpu']} | {r['read_tok_per_s_per_gpu']} |")
+                     f"{r['jobs']} | {r['tokens_out']} | {r['tokens_in']} | {r['gen_tok_per_s_per_gpu']} | {r['pure_gen_tok_per_s_per_gpu']} | {r['read_tok_per_s_per_gpu']} |")
     else:
         L.append("No token counters reported yet.")
     L += ["", "## Submit decisions per host", "", "| host | launched | busy | rejected |", "|---|---:|---:|---:|"]

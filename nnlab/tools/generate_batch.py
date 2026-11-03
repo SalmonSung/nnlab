@@ -187,7 +187,7 @@ def run(args, ctx):
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
             n_out += n
             n_in += n_prompt
-    ctx.report(tokens_out=n_out, tokens_in=n_in, sequences=len(gens), backend=backend)
+    ctx.report(tokens_out=n_out, tokens_in=n_in, sequences=len(gens), gen_seconds=round(dt, 2), backend=backend)
     ctx.save_json("timing.json", {"generate_s": round(dt, 1), "tokens_out": n_out,
                                   "tok_per_s": round(n_out / dt, 1) if dt else None})
 
