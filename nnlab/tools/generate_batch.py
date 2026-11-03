@@ -140,7 +140,8 @@ def _gen_vllm(args, ctx, rows):
     llm = LLM(model=path, tokenizer=str(_hf.model_path(args["model"])), dtype=args.get("dtype", "bfloat16"),
               gpu_memory_utilization=float(args.get("gpu_memory_utilization", 0.85)),
               max_model_len=int(args.get("max_model_len", mx + 4096)), seed=int(args.get("seed", 0)),
-              enable_prefix_caching=True)
+              enable_prefix_caching=True, limit_mm_per_prompt={"image": 0, "video": 0},   # text only
+              enforce_eager=bool(args.get("enforce_eager", False)))
     temp = float(args.get("temperature", 0.6))
     sps = [SamplingParams(temperature=temp, top_p=float(args.get("top_p", 0.95)) if temp > 0 else 1.0,
                           top_k=int(args.get("top_k", 20)) if temp > 0 else -1,
@@ -233,7 +234,8 @@ def selftest(ctx):
             hf.append(lp.cpu().numpy())
         del model
         torch.cuda.empty_cache()
-        llm = LLM(model=str(_hf.model_path(name)), dtype="bfloat16", gpu_memory_utilization=0.5, max_model_len=512)
+        llm = LLM(model=str(_hf.model_path(name)), dtype="bfloat16", gpu_memory_utilization=0.5, max_model_len=512,
+                  limit_mm_per_prompt={"image": 0, "video": 0}, enforce_eager=True)
         outs = llm.generate(texts, SamplingParams(max_tokens=1, prompt_logprobs=0))
         diffs = []
         for o, h in zip(outs, hf):
