@@ -90,13 +90,15 @@ class NNLab:
         return r
 
     def status(self, job):
+        if not job or not self._node_of(job):
+            return {"state": "unknown", "why": f"not a job id: {job!r} (a busy/rejected submit has no job)"}
         return self.cli(self._node_of(job), "status", job, intent="nnlab status")
 
     def wait(self, job, timeout_s=3600, poll_s=30):
         t0 = _time.time()
         while True:
             st = self.status(job)
-            if st.get("state") not in ("running",) or _time.time() - t0 > timeout_s:
+            if st.get("state") != "running" or _time.time() - t0 > timeout_s:
                 return st
             _time.sleep(poll_s)
 
