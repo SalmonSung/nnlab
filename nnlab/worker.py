@@ -101,6 +101,12 @@ def _triton_env() -> None:
         os.environ.setdefault("TRITON_PTXAS_BLACKWELL_PATH", p129)
         os.environ.setdefault("TRITON_PTXAS_PATH", p129)
         os.environ.setdefault("TRITON_CACHE_DIR", f"/tmp/{os.environ.get('USER', 'u')}/triton_cache_ptxas129")
+    # JIT/compile caches must be node-local: 8 workers JIT-compiling into one NFS home cache left a vLLM
+    # EngineCore in uninterruptible NFS wait (D state, unkillable, GPU memory held) on athena4, 2026-11-03.
+    loc = f"/tmp/{os.environ.get('USER', 'u')}/cache"
+    os.environ.setdefault("VLLM_CACHE_ROOT", f"{loc}/vllm")
+    os.environ.setdefault("FLASHINFER_WORKSPACE_BASE", f"{loc}/flashinfer_home")
+    os.environ.setdefault("TORCHINDUCTOR_CACHE_DIR", f"{loc}/inductor")
 
 
 def main(job_dir: str, shard: int, n: int) -> int:
