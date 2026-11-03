@@ -1,0 +1,23 @@
+{
+ "id": "20261103-jlens-qwen35-production",
+ "question": "Fit the production J-lens of Qwen3.5-0.8B (penultimate target) with the Qwen3 recipe: fp32, the same 1,000 WikiText passages, two disjoint 500-passage halves.",
+ "hypothesis": "split-half agreement comparable to Qwen3-0.6B (0.996 at L0)",
+ "task": "user-approved production fit on athena6 (2026-11-03)",
+ "agent": {
+  "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+  "model_self": "claude-opus-5-5",
+  "profile": "lead",
+  "prompt_version": null,
+  "model_verified": null
+ },
+ "blind_of": null,
+ "tags": [
+  "jlens",
+  "qwen3.5",
+  "production"
+ ],
+ "budget_gpu_hours": 6.0,
+ "created": "2026-11-03T14:18:13+09:00",
+ "lib_version_at_open": "0.1.0",
+ "commit_at_open": "c7cb46d37b04fbc92c162db4f4cf15eff2d39f4e"
+}

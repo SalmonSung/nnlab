@@ -1,0 +1,87 @@
+{
+ "job": "j20261103-142459-athena4-qc5c",
+ "spec": {
+  "tool": "weight_edit",
+  "script": null,
+  "args": {
+   "model": "qwen3.5-0.8b",
+   "edits": [
+    {
+     "op": "scale",
+     "param": "model.layers.10.mlp.down_proj.weight",
+     "cols": [
+      5
+     ],
+     "factor": 0.999
+    }
+   ],
+   "protect": [
+    "embed_tokens",
+    "lm_head",
+    "model.norm.weight"
+   ]
+  },
+  "selftest": false,
+  "parallel": "cpu",
+  "gpus": 1,
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena4",
+  "case": "20261103-e01-baseline-eval",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": null,
+  "cpus": 16,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-opus-5-5",
+   "profile": "lead",
+   "prompt_version": null
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-142459-athena4-qc5c",
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "gpus": [],
+  "mode": "cpu",
+  "n_workers": 1,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/5ba78d0532d3",
+  "commit": "5ba78d0532d38acda773e6ff39668d5e9a2bab17",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_wt/_pin/5ba78d0532d3/nnlab/tools/weight_edit.py",
+  "tool_sha256": "782bcefd9bb09590facc77d1354f7fb3b01fcbd8d8b3e434449df206388434bc",
+  "tool": "weight_edit",
+  "tool_version": "0.1.0",
+  "tool_tier": "candidate",
+  "need_gb": 7.2,
+  "submitted": "2026-11-03T14:24:59+09:00",
+  "est_end": null,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 11.7,
+  "gpu_hours": 0.0,
+  "n_gpus": 0,
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "finished": "2026-11-03T14:25:10+09:00",
+  "launcher_pid": 829051,
+  "counters": {},
+  "labels": {},
+  "throughput": {},
+  "worker_wall_s": [
+   9.9
+  ]
+ }
+}

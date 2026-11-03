@@ -1,0 +1,105 @@
+{
+ "job": "j20261103-141413-athena4-n5e6",
+ "spec": {
+  "tool": "activation_capture",
+  "script": null,
+  "args": {
+   "model": "qwen3-0.6b-base",
+   "texts_file": "/home/salmon940526/nnlab_scratch_harness_test/s3b_texts.json",
+   "sites": [
+    "resid"
+   ],
+   "pool": "mean"
+  },
+  "selftest": false,
+  "parallel": "shard",
+  "gpus": "all",
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena4",
+  "case": "20261103-harness-test-s3-rejected-busy",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": 3,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-sonnet-5",
+   "profile": "NN_ANALYST",
+   "prompt_version": "v1"
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-141413-athena4-n5e6",
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "gpus": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "mode": "shard",
+  "n_workers": 8,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/c7cb46d37b04",
+  "commit": "c7cb46d37b04fbc92c162db4f4cf15eff2d39f4e",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_wt/_pin/c7cb46d37b04/nnlab/tools/activation_capture.py",
+  "tool_sha256": "93d51728d2178a8bb7cdd73390658c422d4a936392e4759cdb625c78626b8c0e",
+  "tool": "activation_capture",
+  "tool_version": "0.1.0",
+  "tool_tier": "candidate",
+  "need_gb": 3.9,
+  "submitted": "2026-11-03T14:14:13+09:00",
+  "est_end": 1793683033.2211072,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 12.0,
+  "gpu_hours": 0.0267,
+  "n_gpus": 8,
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "finished": "2026-11-03T14:14:25+09:00",
+  "launcher_pid": 824500,
+  "counters": {
+   "tokens_in": 39690,
+   "items": 2000
+  },
+  "labels": {},
+  "throughput": {
+   "tokens_in_per_s": 3305.8
+  },
+  "worker_wall_s": [
+   9.1,
+   9.1,
+   9.1,
+   9.1,
+   9.1,
+   8.9,
+   9.2,
+   9.1
+  ]
+ }
+}

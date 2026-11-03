@@ -1,0 +1,118 @@
+{
+ "job": "j20261103-144535-athena4-fp8s",
+ "spec": {
+  "tool": "generate_batch",
+  "script": null,
+  "args": {
+   "model": "qwen3.5-0.8b",
+   "backend": "vllm",
+   "enable_thinking": true,
+   "user_suffix": "Please reason step by step, and put your final answer within \\boxed{}.",
+   "temperature": 0.6,
+   "top_p": 0.95,
+   "top_k": 20,
+   "presence_penalty": 1.5,
+   "max_new_tokens": 32768,
+   "extract": "boxed",
+   "grade": true,
+   "grader": "math_verify",
+   "gpu_memory_utilization": 0.85,
+   "items_file": "/misc/home/salmon940526/nnlab/cases/20261103-e01-blind-o-r40/items/math_diag.jsonl",
+   "n": 2
+  },
+  "selftest": false,
+  "parallel": "shard",
+  "gpus": "all",
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena4",
+  "case": "20261103-e01-blind-o-r40",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": 30,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-opus-5-5",
+   "profile": "NN_ANALYST",
+   "prompt_version": "v1"
+  },
+  "replay_of": null,
+  "note": "",
+  "pass_index": 1
+ },
+ "plan": {
+  "job": "j20261103-144535-athena4-fp8s",
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "gpus": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ],
+  "mode": "shard",
+  "n_workers": 7,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/50c00d05110d",
+  "commit": "50c00d05110d465c971aeded76aee71d8709bd52",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_wt/_pin/50c00d05110d/nnlab/tools/generate_batch.py",
+  "tool_sha256": "ebb6e2c9daffc9f06e05ba8fdee763250941a8279b12cc4dc002793c443a3ee7",
+  "tool": "generate_batch",
+  "tool_version": "0.1.0",
+  "tool_tier": "candidate",
+  "need_gb": 6.4,
+  "submitted": "2026-11-03T14:45:35+09:00",
+  "est_end": 1793686535.961794,
+  "worker_py": "/home/salmon940526/venvs/vllm-cu129/bin/python",
+  "backend": "vllm"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 835.2,
+  "gpu_hours": 1.624,
+  "n_gpus": 7,
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "finished": "2026-11-03T14:59:31+09:00",
+  "launcher_pid": 833237,
+  "counters": {
+   "tokens_out": 15421081,
+   "tokens_in": 49708,
+   "sequences": 512,
+   "gen_seconds": 5523.86
+  },
+  "labels": {
+   "backend": "vllm"
+  },
+  "throughput": {
+   "tokens_out_per_s": 18464.1,
+   "tokens_out_per_s_per_gpu": 2637.7,
+   "tokens_in_per_s": 59.5
+  },
+  "worker_wall_s": [
+   810.3,
+   761.5,
+   774.8,
+   765.8,
+   827.8,
+   802.1,
+   833.1
+  ]
+ }
+}

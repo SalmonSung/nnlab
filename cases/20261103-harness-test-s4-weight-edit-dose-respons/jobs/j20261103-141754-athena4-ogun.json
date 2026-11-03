@@ -1,0 +1,83 @@
+{
+ "job": "j20261103-141754-athena4-ogun",
+ "spec": {
+  "tool": "induction_heads",
+  "script": null,
+  "args": {
+   "model": "gpt2",
+   "edit_dir": "/home/salmon940526/nnlab_runs/j20261103-141714-athena4-stp0/out/model",
+   "n_seqs": 64,
+   "seq_len": 50,
+   "seed": 0
+  },
+  "selftest": false,
+  "parallel": "single",
+  "gpus": 1,
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena4",
+  "case": "20261103-harness-test-s4-weight-edit-dose-respons",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": 3,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-sonnet-5",
+   "profile": "NN_ANALYST",
+   "prompt_version": "v1"
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-141754-athena4-ogun",
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "gpus": [
+   1
+  ],
+  "mode": "single",
+  "n_workers": 1,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/c7cb46d37b04",
+  "commit": "c7cb46d37b04fbc92c162db4f4cf15eff2d39f4e",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_wt/_pin/c7cb46d37b04/nnlab/tools/induction_heads.py",
+  "tool_sha256": "c58945cf74015eee01cdca84453e1b25d763f5b064b411c70fcddf4cc71a88ee",
+  "tool": "induction_heads",
+  "tool_version": "0.1.0",
+  "tool_tier": "candidate",
+  "need_gb": 3.1,
+  "submitted": "2026-11-03T14:17:54+09:00",
+  "est_end": 1793683254.047329,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 8.2,
+  "gpu_hours": 0.0023,
+  "n_gpus": 1,
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "finished": "2026-11-03T14:18:02+09:00",
+  "launcher_pid": 825563,
+  "counters": {
+   "tokens_in": 6464,
+   "sequences": 64
+  },
+  "labels": {},
+  "throughput": {
+   "tokens_in_per_s": 785.5
+  },
+  "worker_wall_s": [
+   6.3
+  ]
+ }
+}

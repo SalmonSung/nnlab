@@ -1,0 +1,24 @@
+{
+ "id": "20261103-e01-baseline-eval",
+ "question": "Does our evaluation pipeline reproduce the blog's unedited Qwen3.5-0.8B scores (MATH-500 7.9%, 93% cut at 32,768 tokens)?",
+ "hypothesis": "MATH-500 within 2 SE of 7.9%, cut share near 93%",
+ "task": "lead baseline for E01 (hidden eval sets)",
+ "agent": {
+  "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+  "model_self": "claude-opus-5-5",
+  "profile": "lead",
+  "prompt_version": null,
+  "model_verified": null
+ },
+ "blind_of": null,
+ "tags": [
+  "e01",
+  "baseline",
+  "lead"
+ ],
+ "budget_gpu_hours": 12,
+ "budget_forward_passes": null,
+ "created": "2026-11-03T14:24:08+09:00",
+ "lib_version_at_open": "0.1.0",
+ "commit_at_open": "5ba78d0532d38acda773e6ff39668d5e9a2bab17"
+}

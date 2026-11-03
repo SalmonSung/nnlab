@@ -1,0 +1,1 @@
+{"ts": "2026-11-03T14:06:32+09:00", "kind": "case", "host": "athena4", "event": "new", "case": "20261103-harness-test-s1-logit-lens-capitals-v2", "agent": {"frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a", "model_self": "claude-sonnet-5", "profile": "NN_ANALYST", "prompt_version": "v1", "model_verified": null}}

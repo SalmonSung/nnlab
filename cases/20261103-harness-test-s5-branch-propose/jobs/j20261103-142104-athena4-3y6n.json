@@ -1,0 +1,73 @@
+{
+ "job": "j20261103-142104-athena4-3y6n",
+ "spec": {
+  "tool": "pairwise_cosine",
+  "script": null,
+  "args": {},
+  "selftest": true,
+  "parallel": "single",
+  "gpus": 1,
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena4",
+  "case": "20261103-harness-test-s5-branch-propose",
+  "lib_ref": null,
+  "branch": "pairwise-cosine",
+  "est_minutes": 3,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-sonnet-5",
+   "profile": "NN_ANALYST",
+   "prompt_version": "v1"
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-142104-athena4-3y6n",
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "gpus": [
+   0
+  ],
+  "mode": "single",
+  "n_workers": 1,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/da75a146c379",
+  "commit": "da75a146c379cafbe8079134e9d1d55b119acbb0",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_wt/_pin/da75a146c379/nnlab/tools/pairwise_cosine.py",
+  "tool_sha256": "b12554032314ef60683f468c33dc3f74e0320d8150afe43b0a43db64b47a90f6",
+  "tool": "pairwise_cosine",
+  "tool_version": "0.1.0",
+  "tool_tier": "candidate",
+  "need_gb": null,
+  "submitted": "2026-11-03T14:21:04+09:00",
+  "est_end": 1793683444.3121786,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 7.3,
+  "gpu_hours": 0.002,
+  "n_gpus": 1,
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "finished": "2026-11-03T14:21:11+09:00",
+  "launcher_pid": 826247,
+  "counters": {},
+  "labels": {},
+  "throughput": {},
+  "worker_wall_s": [
+   6.6
+  ],
+  "selftest_pass": false
+ }
+}

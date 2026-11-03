@@ -1,0 +1,91 @@
+{
+ "job": "j20261103-141237-athena5-3kbf",
+ "spec": {
+  "tool": "logit_lens",
+  "script": null,
+  "args": {
+   "model": "qwen3-8b-base",
+   "texts": [
+    "The capital of France is",
+    "The capital of Japan is",
+    "The capital of Germany is",
+    "The capital of Italy is"
+   ],
+   "targets": [
+    " Paris",
+    " Tokyo",
+    " Berlin",
+    " Rome"
+   ]
+  },
+  "selftest": false,
+  "parallel": "single",
+  "gpus": 1,
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena5",
+  "case": "20261103-harness-test-s3-rejected-busy",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": 5,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-sonnet-5",
+   "profile": "NN_ANALYST",
+   "prompt_version": "v1"
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-141237-athena5-3kbf",
+  "host": "athena5",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "gpus": [
+   0
+  ],
+  "mode": "single",
+  "n_workers": 1,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/c7cb46d37b04",
+  "commit": "c7cb46d37b04fbc92c162db4f4cf15eff2d39f4e",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_wt/_pin/c7cb46d37b04/nnlab/tools/logit_lens.py",
+  "tool_sha256": "ddb158990e4b5c438dedbfe7aa15417efd8d88dd9a8af24cb7ff13129927ba6a",
+  "tool": "logit_lens",
+  "tool_version": "0.1.0",
+  "tool_tier": "candidate",
+  "need_gb": 28.2,
+  "submitted": "2026-11-03T14:12:37+09:00",
+  "est_end": 1793683057.222699,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 7.8,
+  "gpu_hours": 0.0022,
+  "n_gpus": 1,
+  "host": "athena5",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "finished": "2026-11-03T14:12:45+09:00",
+  "launcher_pid": 1457711,
+  "counters": {
+   "tokens_in": 20,
+   "items": 4
+  },
+  "labels": {},
+  "throughput": {
+   "tokens_in_per_s": 2.6
+  },
+  "worker_wall_s": [
+   6.2
+  ]
+ }
+}

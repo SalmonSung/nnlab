@@ -1,0 +1,1 @@
+{"ts": "2026-11-03T14:23:19+09:00", "kind": "submit", "host": "athena4", "status": "busy", "tool": "activation_capture", "case": "20261103-harness-test-s1-logit-lens-capitals-v2", "parallel": "shard", "agent": {"role": "replay"}, "why": "0/8 free on athena4, need 8", "job": null, "retry_after_s": 293}

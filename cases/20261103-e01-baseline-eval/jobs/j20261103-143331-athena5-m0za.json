@@ -1,0 +1,106 @@
+{
+ "job": "j20261103-143331-athena5-m0za",
+ "spec": {
+  "tool": "generate_batch",
+  "script": null,
+  "args": {
+   "model": "qwen3.5-0.8b",
+   "backend": "vllm",
+   "items": [
+    {
+     "id": "t0",
+     "prompt": "What is 0+0?",
+     "answer": "0"
+    },
+    {
+     "id": "t1",
+     "prompt": "What is 1+1?",
+     "answer": "2"
+    },
+    {
+     "id": "t2",
+     "prompt": "What is 2+2?",
+     "answer": "4"
+    },
+    {
+     "id": "t3",
+     "prompt": "What is 3+3?",
+     "answer": "6"
+    }
+   ],
+   "n": 1,
+   "max_new_tokens": 64,
+   "enable_thinking": false,
+   "extract": "boxed",
+   "grade": true,
+   "grader": "math_verify",
+   "gpu_memory_utilization": 0.5,
+   "enforce_eager": true,
+   "edit_dir": "/home/salmon940526/nnlab_runs/j20261103-143315-athena5-az9u/out/model"
+  },
+  "selftest": false,
+  "parallel": "single",
+  "gpus": 1,
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena5",
+  "case": "20261103-e01-baseline-eval",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": null,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-opus-5-5",
+   "profile": "lead",
+   "prompt_version": null
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-143331-athena5-m0za",
+  "host": "athena5",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "gpus": [
+   0
+  ],
+  "mode": "single",
+  "n_workers": 1,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/eae2d51fca90",
+  "commit": "eae2d51fca9071cd0b96adb0fd4ec9ec57696c31",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_wt/_pin/eae2d51fca90/nnlab/tools/generate_batch.py",
+  "tool_sha256": "23539b71df082efa9a0ff1fa9682e073c85aa62b14e7b002cc771d68c31140d7",
+  "tool": "generate_batch",
+  "tool_version": "0.1.0",
+  "tool_tier": "candidate",
+  "need_gb": 6.4,
+  "submitted": "2026-11-03T14:33:31+09:00",
+  "est_end": null,
+  "worker_py": "/home/salmon940526/venvs/vllm-cu129/bin/python",
+  "backend": "vllm"
+ },
+ "state": "failed",
+ "status": {
+  "state": "failed",
+  "exit_codes": [
+   1
+  ],
+  "merge_error": false,
+  "wall_s": 9.1,
+  "gpu_hours": 0.0025,
+  "n_gpus": 1,
+  "host": "athena5",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "finished": "2026-11-03T14:33:41+09:00",
+  "launcher_pid": 1474594,
+  "counters": {},
+  "labels": {},
+  "throughput": {},
+  "worker_wall_s": [
+   7.9
+  ]
+ }
+}

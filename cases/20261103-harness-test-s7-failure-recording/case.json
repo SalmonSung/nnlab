@@ -1,0 +1,22 @@
+{
+ "id": "20261103-harness-test-s7-failure-recording",
+ "question": "Harness test: does nnlab correctly record a job that fails on purpose (worker log shows traceback), and what does case autocheck write as a verdict for a failed job?",
+ "hypothesis": "Harness test only; no science claim.",
+ "task": "nnlab harness test scenario S7",
+ "agent": {
+  "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+  "model_self": "claude-sonnet-5",
+  "profile": "NN_ANALYST",
+  "prompt_version": "v1",
+  "model_verified": null
+ },
+ "blind_of": null,
+ "tags": [
+  "harness-test"
+ ],
+ "budget_gpu_hours": 0.2,
+ "budget_forward_passes": null,
+ "created": "2026-11-03T14:24:06+09:00",
+ "lib_version_at_open": "0.1.0",
+ "commit_at_open": "5ba78d0532d38acda773e6ff39668d5e9a2bab17"
+}

@@ -1,0 +1,91 @@
+{
+ "job": "j20261103-141505-athena4-4kzd",
+ "spec": {
+  "tool": "logit_lens",
+  "script": null,
+  "args": {
+   "model": "qwen3-0.6b-base",
+   "texts": [
+    "The capital of France is",
+    "The capital of Japan is",
+    "The capital of Germany is",
+    "The capital of Italy is"
+   ],
+   "targets": [
+    " Paris",
+    " Tokyo",
+    " Berlin",
+    " Rome"
+   ]
+  },
+  "selftest": false,
+  "parallel": "single",
+  "gpus": 1,
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena4",
+  "case": "20261103-harness-test-s3-rejected-busy",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": 2,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-sonnet-5",
+   "profile": "NN_ANALYST",
+   "prompt_version": "v1"
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-141505-athena4-4kzd",
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "gpus": [
+   0
+  ],
+  "mode": "single",
+  "n_workers": 1,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/c7cb46d37b04",
+  "commit": "c7cb46d37b04fbc92c162db4f4cf15eff2d39f4e",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_wt/_pin/c7cb46d37b04/nnlab/tools/logit_lens.py",
+  "tool_sha256": "ddb158990e4b5c438dedbfe7aa15417efd8d88dd9a8af24cb7ff13129927ba6a",
+  "tool": "logit_lens",
+  "tool_version": "0.1.0",
+  "tool_tier": "candidate",
+  "need_gb": 3.9,
+  "submitted": "2026-11-03T14:15:05+09:00",
+  "est_end": 1793683025.5860217,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 6.9,
+  "gpu_hours": 0.0019,
+  "n_gpus": 1,
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "finished": "2026-11-03T14:15:12+09:00",
+  "launcher_pid": 824886,
+  "counters": {
+   "tokens_in": 20,
+   "items": 4
+  },
+  "labels": {},
+  "throughput": {
+   "tokens_in_per_s": 2.9
+  },
+  "worker_wall_s": [
+   5.2
+  ]
+ }
+}

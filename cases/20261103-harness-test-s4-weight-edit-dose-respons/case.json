@@ -1,0 +1,21 @@
+{
+ "id": "20261103-harness-test-s4-weight-edit-dose-respons",
+ "question": "Harness test: does weight_edit + induction_heads correctly show a dose-response when scaling GPT-2 head 5.5's output projection columns by 1.0/0.5/0.0, vs a control edit on a random non-induction head?",
+ "hypothesis": "Harness test only; no science claim about GPT-2 induction heads.",
+ "task": "nnlab harness test scenario S4",
+ "agent": {
+  "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+  "model_self": "claude-sonnet-5",
+  "profile": "NN_ANALYST",
+  "prompt_version": "v1",
+  "model_verified": null
+ },
+ "blind_of": null,
+ "tags": [
+  "harness-test"
+ ],
+ "budget_gpu_hours": 0.5,
+ "created": "2026-11-03T14:15:56+09:00",
+ "lib_version_at_open": "0.1.0",
+ "commit_at_open": "c7cb46d37b04fbc92c162db4f4cf15eff2d39f4e"
+}

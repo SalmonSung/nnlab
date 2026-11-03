@@ -1,0 +1,382 @@
+{
+ "job": "j20261103-152328-athena5-8k57",
+ "spec": {
+  "tool": null,
+  "script": "/misc/home/salmon940526/nnlab/cases/20261103-e01-blind-o-r40/tools/wait_causal.py",
+  "args": {
+   "model": "qwen3.5-0.8b",
+   "items": [
+    {
+     "key": "math_train_algebra_1263|0",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_algebra_1263",
+     "sample": 0,
+     "prompt": "What is the only integer whose square is less than its double?\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "loop",
+     "onset_char": 8440,
+     "reps_after": 600,
+     "solved_char": 837
+    },
+    {
+     "key": "math_train_algebra_110|0",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_algebra_110",
+     "sample": 0,
+     "prompt": "Evaluate $(2 + 1)(2^2 + 1^2)(2^4 + 1^4)$.\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "loop",
+     "onset_char": 8183,
+     "reps_after": 600,
+     "solved_char": 926
+    },
+    {
+     "key": "math_train_number_theory_412|0",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_number_theory_412",
+     "sample": 0,
+     "prompt": "Given that $x$ is a positive integer less than 100, how many solutions does the congruence $x + 13 \\equiv 55 \\pmod{34}$ have?\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "loop",
+     "onset_char": 12935,
+     "reps_after": 600,
+     "solved_char": 2303
+    },
+    {
+     "key": "math_train_prealgebra_863|1",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_prealgebra_863",
+     "sample": 1,
+     "prompt": "Find $\\frac{9}{10}+\\frac{5}{6}$. Express your answer as a fraction in simplest form.\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "loop",
+     "onset_char": 10995,
+     "reps_after": 600,
+     "solved_char": 4050
+    },
+    {
+     "key": "math_train_intermediate_algebra_164|0",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_intermediate_algebra_164",
+     "sample": 0,
+     "prompt": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be a function such that\n\\[f(f(x) + y) = f(x + y) + xf(y) - xy - x + 1\\]for all real numbers $x$ and $y.$\n\nLet $n$ be the number of possible values of $f(1),$ and let $s$ be the sum of all possible values of $f(1).$  Find $n \\times s.$\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "loop",
+     "onset_char": 11739,
+     "reps_after": 600,
+     "solved_char": 1903
+    },
+    {
+     "key": "math_train_counting_and_probability_151|1",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_counting_and_probability_151",
+     "sample": 1,
+     "prompt": "What is the second number in the row of Pascal's triangle that has 43 numbers?\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "loop",
+     "onset_char": 18969,
+     "reps_after": 600,
+     "solved_char": 4550
+    },
+    {
+     "key": "math_train_intermediate_algebra_358|0",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_intermediate_algebra_358",
+     "sample": 0,
+     "prompt": "Evaluate $2000^3-1999\\cdot 2000^2-1999^2\\cdot 2000+1999^3$\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "loop",
+     "onset_char": 10154,
+     "reps_after": 600,
+     "solved_char": 8366
+    },
+    {
+     "key": "math_train_prealgebra_416|0",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_prealgebra_416",
+     "sample": 0,
+     "prompt": "The larger of two consecutive odd integers is three times the smaller.  What is their sum?\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "loop",
+     "onset_char": 14291,
+     "reps_after": 600,
+     "solved_char": 2089
+    },
+    {
+     "key": "math_train_prealgebra_538|1",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_prealgebra_538",
+     "sample": 1,
+     "prompt": "How many distinct diagonals of a convex heptagon (7-sided polygon) can be drawn?\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "loop",
+     "onset_char": 16403,
+     "reps_after": 600,
+     "solved_char": 2696
+    },
+    {
+     "key": "math_train_number_theory_252|0",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_number_theory_252",
+     "sample": 0,
+     "prompt": "What day of the week will it be 40 days from Tuesday?\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "loop",
+     "onset_char": 4387,
+     "reps_after": 600
+    },
+    {
+     "key": "math_train_algebra_768|0",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_algebra_768",
+     "sample": 0,
+     "prompt": "Three aluminum cans can be recycled to make a new can. How many new cans can eventually be made from 243 aluminum cans? (Remember that the first new cans that are made can then be recycled into even newer cans!)  Do not include the original 243 cans in your count.\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "loop",
+     "onset_char": 4859,
+     "reps_after": 600
+    },
+    {
+     "key": "math_train_intermediate_algebra_934|0",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_intermediate_algebra_934",
+     "sample": 0,
+     "prompt": "For a positive real number $x > 1,$ the Riemann zeta function $\\zeta(x)$ is defined by\n\\[\\zeta(x) = \\sum_{n = 1}^\\infty \\frac{1}{n^x}.\\]Compute\n\\[\\sum_{k = 2}^\\infty \\{\\zeta(2k - 1)\\}.\\]Note: For a real number $x,$ $\\{x\\}$ denotes the fractional part of $x.$\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "loop",
+     "onset_char": 3590,
+     "reps_after": 600
+    },
+    {
+     "key": "math_train_algebra_754|0",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_algebra_754",
+     "sample": 0,
+     "prompt": "What is the midpoint of the segment with endpoints (7,-6) and (-3,4)?\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "healthy"
+    },
+    {
+     "key": "math_train_counting_and_probability_132|1",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_counting_and_probability_132",
+     "sample": 1,
+     "prompt": "The probability that Kim has a math test today is $\\frac{4}{7}$. What is the probability that Kim does not have a math test today? Express your answer as a common fraction.\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "healthy"
+    },
+    {
+     "key": "math_train_prealgebra_873|0",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_prealgebra_873",
+     "sample": 0,
+     "prompt": "What is $88 \\div (4 \\div 2)$?\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "healthy"
+    },
+    {
+     "key": "math_train_geometry_55|1",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_geometry_55",
+     "sample": 1,
+     "prompt": "A cube has a surface area of 216 square centimeters. What is the volume of the cube, in cubic centimeters?\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "healthy"
+    },
+    {
+     "key": "math_train_prealgebra_665|0",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_prealgebra_665",
+     "sample": 0,
+     "prompt": "Find the value of $x$ such that $\\sqrt{x+ 7} = 9$.\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "healthy"
+    },
+    {
+     "key": "math_train_prealgebra_665|1",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_prealgebra_665",
+     "sample": 1,
+     "prompt": "Find the value of $x$ such that $\\sqrt{x+ 7} = 9$.\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "healthy"
+    },
+    {
+     "key": "math_train_prealgebra_120|0",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_prealgebra_120",
+     "sample": 0,
+     "prompt": "The diagonal lengths of a rhombus are 24 units and 10 units. What is the area of the rhombus, in square units?\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "healthy"
+    },
+    {
+     "key": "math_train_counting_and_probability_514|0",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_counting_and_probability_514",
+     "sample": 0,
+     "prompt": "How many natural-number factors does $N$ have if $N = 2^4 \\cdot 3^3 \\cdot 5^2 \\cdot 7^2$?\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "healthy"
+    },
+    {
+     "key": "math_train_prealgebra_649|1",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_prealgebra_649",
+     "sample": 1,
+     "prompt": "The Ponde family's Powerjet pumps 420 gallons of water per hour. At this rate, how many gallons of water will it pump in 45 minutes?\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "healthy"
+    },
+    {
+     "key": "math_train_prealgebra_1119|0",
+     "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+     "id": "math_train_prealgebra_1119",
+     "sample": 0,
+     "prompt": "A burger at Ricky C's weighs 120 grams, of which 30 grams are filler.  What percent of the burger is not filler?\nPlease reason step by step, and put your final answer within \\boxed{}.",
+     "kind": "healthy"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "base",
+     "ops": []
+    },
+    {
+     "name": "L19H4x0",
+     "ops": [
+      {
+       "type": "head",
+       "layer": 19,
+       "head": 4,
+       "scale": 0.0
+      }
+     ]
+    },
+    {
+     "name": "L19H4x2",
+     "ops": [
+      {
+       "type": "head",
+       "layer": 19,
+       "head": 4,
+       "scale": 2.0
+      }
+     ]
+    },
+    {
+     "name": "L19H4x3",
+     "ops": [
+      {
+       "type": "head",
+       "layer": 19,
+       "head": 4,
+       "scale": 3.0
+      }
+     ]
+    },
+    {
+     "name": "L19H0x0_L19H4x2",
+     "ops": [
+      {
+       "type": "head",
+       "layer": 19,
+       "head": 0,
+       "scale": 0.0
+      },
+      {
+       "type": "head",
+       "layer": 19,
+       "head": 4,
+       "scale": 2.0
+      }
+     ]
+    },
+    {
+     "name": "L19H1x2_ctrl",
+     "ops": [
+      {
+       "type": "head",
+       "layer": 19,
+       "head": 1,
+       "scale": 2.0
+      }
+     ]
+    }
+   ],
+   "loop_tf_path": "/misc/home/salmon940526/nnlab/cases/20261103-e01-blind-o-r40/tools/loop_tf.py",
+   "attn": false
+  },
+  "selftest": false,
+  "parallel": "shard",
+  "gpus": "all",
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena5",
+  "case": "20261103-e01-blind-o-r40",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": 10,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-opus-5-5",
+   "profile": "NN_ANALYST",
+   "prompt_version": "v1"
+  },
+  "replay_of": null,
+  "note": "",
+  "pass_index": 9
+ },
+ "plan": {
+  "job": "j20261103-152328-athena5-8k57",
+  "host": "athena5",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "gpus": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "mode": "shard",
+  "n_workers": 8,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/50c00d05110d",
+  "commit": "50c00d05110d465c971aeded76aee71d8709bd52",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_runs/j20261103-152328-athena5-8k57/code/wait_causal.py",
+  "tool_sha256": "c59da688ea1bdd392427d888fe874b15999d771382920ea9c901de7089347570",
+  "tool": "x:wait_causal",
+  "tool_version": "0.0.2",
+  "tool_tier": "exploratory",
+  "need_gb": 4.3,
+  "submitted": "2026-11-03T15:23:28+09:00",
+  "est_end": 1793687608.76755,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 14.4,
+  "gpu_hours": 0.032,
+  "n_gpus": 8,
+  "host": "athena5",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "finished": "2026-11-03T15:23:43+09:00",
+  "launcher_pid": 1496355,
+  "counters": {
+   "tokens_in": 408426
+  },
+  "labels": {
+   "backend": "hf"
+  },
+  "throughput": {
+   "tokens_in_per_s": 28351.1
+  },
+  "worker_wall_s": [
+   12.9,
+   11.6,
+   12.5,
+   12.3,
+   12.5,
+   12.1,
+   11.5,
+   11.4
+  ]
+ }
+}

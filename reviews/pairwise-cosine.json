@@ -1,0 +1,14 @@
+{
+ "slug": "pairwise-cosine",
+ "branch": "agent/pairwise-cosine",
+ "head": "2fe8dc449302281ca642dce6b3241db02590bdda",
+ "tool_files": [
+  "nnlab/tools/pairwise_cosine.py"
+ ],
+ "problems": {
+  "nnlab/tools/pairwise_cosine.py": []
+ },
+ "uncommitted": false,
+ "checked": "2026-11-03T14:22:54+09:00",
+ "ready": true
+}

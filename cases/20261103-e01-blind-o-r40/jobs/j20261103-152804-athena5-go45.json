@@ -1,0 +1,72 @@
+{
+ "job": "j20261103-152804-athena5-go45",
+ "spec": {
+  "tool": null,
+  "script": "/misc/home/salmon940526/nnlab/cases/20261103-e01-blind-o-r40/tools/ov_selfscore.py",
+  "args": {
+   "model": "qwen3.5-0.8b"
+  },
+  "selftest": false,
+  "parallel": "cpu",
+  "gpus": 1,
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena5",
+  "case": "20261103-e01-blind-o-r40",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": 5,
+  "cpus": 16,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-opus-5-5",
+   "profile": "NN_ANALYST",
+   "prompt_version": "v1"
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-152804-athena5-go45",
+  "host": "athena5",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "gpus": [],
+  "mode": "cpu",
+  "n_workers": 1,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/50c00d05110d",
+  "commit": "50c00d05110d465c971aeded76aee71d8709bd52",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_runs/j20261103-152804-athena5-go45/code/ov_selfscore.py",
+  "tool_sha256": "431e352b92f0bbddc44dd7196106bab7d0c8fd13ccbdb9c894cb8211f98e0fb8",
+  "tool": "x:ov_selfscore",
+  "tool_version": "0.0.1",
+  "tool_tier": "exploratory",
+  "need_gb": 4.3,
+  "submitted": "2026-11-03T15:28:04+09:00",
+  "est_end": 1793687584.7261293,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 10.9,
+  "gpu_hours": 0.0,
+  "n_gpus": 0,
+  "host": "athena5",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "finished": "2026-11-03T15:28:15+09:00",
+  "launcher_pid": 1499657,
+  "counters": {},
+  "labels": {},
+  "throughput": {},
+  "worker_wall_s": [
+   9.6
+  ]
+ }
+}

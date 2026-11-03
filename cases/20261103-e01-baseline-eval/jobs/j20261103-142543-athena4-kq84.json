@@ -1,0 +1,95 @@
+{
+ "job": "j20261103-142543-athena4-kq84",
+ "spec": {
+  "tool": "weight_edit",
+  "script": null,
+  "args": {
+   "model": "qwen3.5-0.8b",
+   "edits": [
+    {
+     "op": "scale",
+     "param": "model.layers.10.mlp.down_proj.weight",
+     "cols": [
+      5
+     ],
+     "factor": 0.999
+    },
+    {
+     "op": "scale",
+     "param": "model.layers.10.mlp.down_proj.weight",
+     "cols": [
+      6
+     ],
+     "factor": 0.9
+    }
+   ],
+   "protect": [
+    "embed_tokens",
+    "lm_head",
+    "model.norm.weight"
+   ]
+  },
+  "selftest": false,
+  "parallel": "cpu",
+  "gpus": 1,
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena4",
+  "case": "20261103-e01-baseline-eval",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": null,
+  "cpus": 16,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-opus-5-5",
+   "profile": "lead",
+   "prompt_version": null
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-142543-athena4-kq84",
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "gpus": [],
+  "mode": "cpu",
+  "n_workers": 1,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/ad1b31265812",
+  "commit": "ad1b312658125ec27f854d1d8e4218a85497859f",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_wt/_pin/ad1b31265812/nnlab/tools/weight_edit.py",
+  "tool_sha256": "726774cf6c998bbbc92fb797995dc59c4de25157e8e6dac8aa39c7b5e806811d",
+  "tool": "weight_edit",
+  "tool_version": "0.1.0",
+  "tool_tier": "candidate",
+  "need_gb": 7.2,
+  "submitted": "2026-11-03T14:25:43+09:00",
+  "est_end": null,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 10.1,
+  "gpu_hours": 0.0,
+  "n_gpus": 0,
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "finished": "2026-11-03T14:25:53+09:00",
+  "launcher_pid": 829988,
+  "counters": {},
+  "labels": {},
+  "throughput": {},
+  "worker_wall_s": [
+   8.3
+  ]
+ }
+}

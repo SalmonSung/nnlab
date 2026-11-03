@@ -1,0 +1,22 @@
+{
+ "id": "20261103-harness-test-s8-vllm-generate",
+ "question": "Harness test: does generate_batch with backend='vllm' work end to end on qwen3.5-0.8b (16 short math items, n=2, max_new_tokens=256, enable_thinking=False, extract boxed, grade=True, parallel=single)?",
+ "hypothesis": "Harness test only; no science claim.",
+ "task": "nnlab harness test scenario S8",
+ "agent": {
+  "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+  "model_self": "claude-sonnet-5",
+  "profile": "NN_ANALYST",
+  "prompt_version": "v1",
+  "model_verified": null
+ },
+ "blind_of": null,
+ "tags": [
+  "harness-test"
+ ],
+ "budget_gpu_hours": 0.3,
+ "budget_forward_passes": null,
+ "created": "2026-11-03T14:25:02+09:00",
+ "lib_version_at_open": "0.1.0",
+ "commit_at_open": "5ba78d0532d38acda773e6ff39668d5e9a2bab17"
+}

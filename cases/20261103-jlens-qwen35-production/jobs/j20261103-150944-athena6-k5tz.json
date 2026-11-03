@@ -1,0 +1,85 @@
+{
+ "job": "j20261103-150944-athena6-k5tz",
+ "spec": {
+  "tool": null,
+  "script": "/misc/home/salmon940526/nnlab/cases/20261103-jlens-qwen35-production/tools/jlens_validate.py",
+  "args": {
+   "model": "qwen3.5-0.8b",
+   "lens_path": "~/nnlab_runs/j20261103-141814-athena6-9e7n/out/lens_fp32.pt",
+   "evaldir": "~/src/jacobian-lens/data/evaluations",
+   "eval_limit": 0
+  },
+  "selftest": false,
+  "parallel": "shard",
+  "gpus": 2,
+  "min_gpus": 2,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena6",
+  "case": "20261103-jlens-qwen35-production",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": 30,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-opus-5-5",
+   "profile": "lead",
+   "prompt_version": "lead"
+  },
+  "replay_of": null,
+  "note": "Qwen3.5-0.8B lens validation, 2 GPUs (user)"
+ },
+ "plan": {
+  "job": "j20261103-150944-athena6-k5tz",
+  "host": "athena6",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "gpus": [
+   0,
+   1
+  ],
+  "mode": "shard",
+  "n_workers": 2,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/50c00d05110d",
+  "commit": "50c00d05110d465c971aeded76aee71d8709bd52",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_runs/j20261103-150944-athena6-k5tz/code/jlens_validate.py",
+  "tool_sha256": "1f16734ee468b6b0558a3e8c0a5bc550fda9b67ff23a4437c5c6b2b206d83543",
+  "tool": "x:jlens_validate",
+  "tool_version": "0.0.1",
+  "tool_tier": "exploratory",
+  "need_gb": 4.3,
+  "submitted": "2026-11-03T15:09:44+09:00",
+  "est_end": 1793687984.7310584,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0,
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 56.2,
+  "gpu_hours": 0.0312,
+  "n_gpus": 2,
+  "host": "athena6",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "finished": "2026-11-03T15:10:40+09:00",
+  "launcher_pid": 588566,
+  "counters": {
+   "tokens_in": 9708,
+   "items": 551
+  },
+  "labels": {},
+  "throughput": {
+   "tokens_in_per_s": 172.8
+  },
+  "worker_wall_s": [
+   55.5,
+   54.9
+  ]
+ }
+}

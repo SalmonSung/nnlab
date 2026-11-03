@@ -1,0 +1,122 @@
+{
+ "job": "j20261103-143949-athena5-f19r",
+ "spec": {
+  "tool": "generate_batch",
+  "script": null,
+  "args": {
+   "model": "qwen3.5-0.8b",
+   "backend": "vllm",
+   "enable_thinking": true,
+   "user_suffix": "Please reason step by step, and put your final answer within \\boxed{}.",
+   "temperature": 0.6,
+   "top_p": 0.95,
+   "top_k": 20,
+   "presence_penalty": 1.5,
+   "max_new_tokens": 32768,
+   "extract": "boxed",
+   "grade": true,
+   "grader": "math_verify",
+   "gpu_memory_utilization": 0.85,
+   "keep_text": true,
+   "seed": 0,
+   "items_file": "/home/salmon940526/nnlab_private/e01_eval/math500_items.jsonl",
+   "n": 4
+  },
+  "selftest": false,
+  "parallel": "shard",
+  "gpus": 8,
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena5",
+  "case": "20261103-e01-baseline-eval",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": 60,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-opus-5-5",
+   "profile": "lead",
+   "prompt_version": "lead"
+  },
+  "replay_of": null,
+  "note": "E01 MATH-500 baseline, blog eval settings, n=4"
+ },
+ "plan": {
+  "job": "j20261103-143949-athena5-f19r",
+  "host": "athena5",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "gpus": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "mode": "shard",
+  "n_workers": 8,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/6c35cc55a92a",
+  "commit": "6c35cc55a92a90117aa1202abcedb206c5fa60f1",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_wt/_pin/6c35cc55a92a/nnlab/tools/generate_batch.py",
+  "tool_sha256": "ebb6e2c9daffc9f06e05ba8fdee763250941a8279b12cc4dc002793c443a3ee7",
+  "tool": "generate_batch",
+  "tool_version": "0.1.0",
+  "tool_tier": "candidate",
+  "need_gb": 6.4,
+  "submitted": "2026-11-03T14:39:49+09:00",
+  "est_end": 1793687989.329067,
+  "worker_py": "/home/salmon940526/venvs/vllm-cu129/bin/python",
+  "backend": "vllm"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 1548.8,
+  "gpu_hours": 3.4418,
+  "n_gpus": 8,
+  "host": "athena5",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "finished": "2026-11-03T15:05:38+09:00",
+  "launcher_pid": 1476887,
+  "counters": {
+   "tokens_out": 61892953,
+   "tokens_in": 196608,
+   "sequences": 2000,
+   "gen_seconds": 12017.359999999999
+  },
+  "labels": {
+   "backend": "vllm"
+  },
+  "throughput": {
+   "tokens_out_per_s": 39961.3,
+   "tokens_out_per_s_per_gpu": 4995.2,
+   "tokens_in_per_s": 126.9
+  },
+  "worker_wall_s": [
+   1533.5,
+   1493.9,
+   1542.2,
+   1481.2,
+   1501.4,
+   1545.9,
+   1487.3,
+   1490.2
+  ]
+ }
+}

@@ -1,0 +1,1 @@
+{"ts": "2026-11-03T15:31:10+09:00", "kind": "submit", "host": "athena6", "status": "launched", "tool": "jlens_fit", "case": null, "parallel": "single", "agent": {"frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a", "model_self": "claude-opus-5-5", "profile": "lead", "prompt_version": "lead"}, "why": null, "job": "j20261103-153110-athena6-mzys", "retry_after_s": null}

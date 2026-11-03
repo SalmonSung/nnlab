@@ -1,0 +1,73 @@
+{
+ "job": "j20261103-150043-athena4-v8hy",
+ "spec": {
+  "tool": null,
+  "script": "/misc/home/salmon940526/nnlab/cases/20261103-e01-blind-o-r40/tools/gen_inspect.py",
+  "args": {
+   "gen_file": "/home/salmon940526/nnlab_runs/j20261103-144535-athena4-fp8s/out/generations.jsonl",
+   "items_file": "/misc/home/salmon940526/nnlab/cases/20261103-e01-blind-o-r40/items/math_diag.jsonl"
+  },
+  "selftest": false,
+  "parallel": "cpu",
+  "gpus": 1,
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena4",
+  "case": "20261103-e01-blind-o-r40",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": 3,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-opus-5-5",
+   "profile": "NN_ANALYST",
+   "prompt_version": "v1"
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-150043-athena4-v8hy",
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "gpus": [],
+  "mode": "cpu",
+  "n_workers": 1,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/50c00d05110d",
+  "commit": "50c00d05110d465c971aeded76aee71d8709bd52",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_runs/j20261103-150043-athena4-v8hy/code/gen_inspect.py",
+  "tool_sha256": "e40c20acd9d3a2cc037b9951fea9ed688441303deb56f8dd3cfa4df4fb0c0d74",
+  "tool": "x:gen_inspect",
+  "tool_version": "0.0.2",
+  "tool_tier": "exploratory",
+  "need_gb": null,
+  "submitted": "2026-11-03T15:00:43+09:00",
+  "est_end": 1793685823.4184518,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 2.4,
+  "gpu_hours": 0.0,
+  "n_gpus": 0,
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "finished": "2026-11-03T15:00:45+09:00",
+  "launcher_pid": 835718,
+  "counters": {},
+  "labels": {},
+  "throughput": {},
+  "worker_wall_s": [
+   2.3
+  ]
+ }
+}

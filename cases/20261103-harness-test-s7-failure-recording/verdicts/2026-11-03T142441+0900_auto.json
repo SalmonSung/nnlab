@@ -1,0 +1,12 @@
+{
+ "tier": "auto",
+ "outcome": "failure",
+ "category": "infra",
+ "science": "na",
+ "by": "nnlab-autocheck",
+ "model": null,
+ "notes": "all 1 analysis jobs failed; results/summary.md (the agent's conclusion) is missing; model not stamped by the lead yet",
+ "at": "2026-11-03T14:24:41+09:00",
+ "overturns": false,
+ "previous": null
+}

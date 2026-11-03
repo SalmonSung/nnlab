@@ -1,0 +1,21 @@
+{
+ "id": "20261103-harness-test-s5-branch-propose",
+ "question": "Harness test: propose the S2 pairwise_cosine tool as a candidate library tool on a branch, with selftest, and check its status without merging.",
+ "hypothesis": "Harness test only; no science claim.",
+ "task": "nnlab harness test scenario S5",
+ "agent": {
+  "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+  "model_self": "claude-sonnet-5",
+  "profile": "NN_ANALYST",
+  "prompt_version": "v1",
+  "model_verified": null
+ },
+ "blind_of": null,
+ "tags": [
+  "harness-test"
+ ],
+ "budget_gpu_hours": 0.3,
+ "created": "2026-11-03T14:20:07+09:00",
+ "lib_version_at_open": "0.1.0",
+ "commit_at_open": "c7cb46d37b04fbc92c162db4f4cf15eff2d39f4e"
+}

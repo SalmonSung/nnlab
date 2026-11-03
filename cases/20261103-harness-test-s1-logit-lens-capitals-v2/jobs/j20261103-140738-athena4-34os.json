@@ -1,0 +1,138 @@
+{
+ "job": "j20261103-140738-athena4-34os",
+ "spec": {
+  "tool": "activation_capture",
+  "script": null,
+  "args": {
+   "model": "qwen3-0.6b-base",
+   "texts": [
+    "The capital of France is",
+    "The capital of Japan is",
+    "The capital of Germany is",
+    "The capital of Italy is",
+    "The capital of Spain is",
+    "The capital of Russia is",
+    "The capital of China is",
+    "The capital of Egypt is",
+    "The capital of Canada is",
+    "The capital of Peru is",
+    "The capital of Chile is",
+    "The capital of Cuba is",
+    "The capital of Greece is",
+    "The capital of Norway is",
+    "The capital of Sweden is",
+    "The capital of Finland is",
+    "The capital of Poland is",
+    "The capital of Austria is",
+    "The capital of Hungary is",
+    "The capital of Portugal is",
+    "The capital of Ireland is",
+    "The capital of Turkey is",
+    "The capital of Thailand is",
+    "The capital of Indonesia is",
+    "The capital of Kenya is",
+    "The capital of Argentina is",
+    "The capital of Tunisia is",
+    "The capital of Syria is",
+    "The capital of Iraq is",
+    "The capital of Iran is",
+    "The capital of Israel is",
+    "The capital of Lebanon is"
+   ],
+   "sites": [
+    "resid"
+   ],
+   "pool": "last"
+  },
+  "selftest": false,
+  "parallel": "shard",
+  "gpus": "all",
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena4",
+  "case": "20261103-harness-test-s1-logit-lens-capitals-v2",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": 5,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-sonnet-5",
+   "profile": "NN_ANALYST",
+   "prompt_version": "v1"
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-140738-athena4-34os",
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "gpus": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "mode": "shard",
+  "n_workers": 8,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/9712d8526c1e",
+  "commit": "9712d8526c1efc3f7917a7dd04604f7670e15d98",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_wt/_pin/9712d8526c1e/nnlab/tools/activation_capture.py",
+  "tool_sha256": "93d51728d2178a8bb7cdd73390658c422d4a936392e4759cdb625c78626b8c0e",
+  "tool": "activation_capture",
+  "tool_version": "0.1.0",
+  "tool_tier": "candidate",
+  "need_gb": 3.9,
+  "submitted": "2026-11-03T14:07:38+09:00",
+  "est_end": 1793682758.051698,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 10.4,
+  "gpu_hours": 0.0231,
+  "n_gpus": 8,
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "finished": "2026-11-03T14:07:48+09:00",
+  "launcher_pid": 823684,
+  "counters": {
+   "tokens_in": 160,
+   "items": 32
+  },
+  "labels": {},
+  "throughput": {
+   "tokens_in_per_s": 15.4
+  },
+  "worker_wall_s": [
+   8.1,
+   8.1,
+   8.2,
+   8.2,
+   8.2,
+   8.2,
+   8.1,
+   8.1
+  ]
+ }
+}

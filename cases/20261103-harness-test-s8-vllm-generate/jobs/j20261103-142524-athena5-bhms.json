@@ -1,0 +1,163 @@
+{
+ "job": "j20261103-142524-athena5-bhms",
+ "spec": {
+  "tool": "generate_batch",
+  "script": null,
+  "args": {
+   "model": "qwen3.5-0.8b",
+   "items": [
+    {
+     "id": 1,
+     "prompt": "What is 17 + 26? Give the final answer as \\boxed{answer}.",
+     "answer": "43"
+    },
+    {
+     "id": 2,
+     "prompt": "What is 9 * 7? Give the final answer as \\boxed{answer}.",
+     "answer": "63"
+    },
+    {
+     "id": 3,
+     "prompt": "What is 144 / 12? Give the final answer as \\boxed{answer}.",
+     "answer": "12"
+    },
+    {
+     "id": 4,
+     "prompt": "What is 100 - 37? Give the final answer as \\boxed{answer}.",
+     "answer": "63"
+    },
+    {
+     "id": 5,
+     "prompt": "What is 8 squared? Give the final answer as \\boxed{answer}.",
+     "answer": "64"
+    },
+    {
+     "id": 6,
+     "prompt": "What is the square root of 81? Give the final answer as \\boxed{answer}.",
+     "answer": "9"
+    },
+    {
+     "id": 7,
+     "prompt": "What is 15% of 200? Give the final answer as \\boxed{answer}.",
+     "answer": "30"
+    },
+    {
+     "id": 8,
+     "prompt": "What is 6 factorial (6!)? Give the final answer as \\boxed{answer}.",
+     "answer": "720"
+    },
+    {
+     "id": 9,
+     "prompt": "What is 3 + 4 * 5? Give the final answer as \\boxed{answer}.",
+     "answer": "23"
+    },
+    {
+     "id": 10,
+     "prompt": "What is 2 to the power of 10? Give the final answer as \\boxed{answer}.",
+     "answer": "1024"
+    },
+    {
+     "id": 11,
+     "prompt": "What is the sum of 1 to 10? Give the final answer as \\boxed{answer}.",
+     "answer": "55"
+    },
+    {
+     "id": 12,
+     "prompt": "What is 25 * 4? Give the final answer as \\boxed{answer}.",
+     "answer": "100"
+    },
+    {
+     "id": 13,
+     "prompt": "What is 1000 / 8? Give the final answer as \\boxed{answer}.",
+     "answer": "125"
+    },
+    {
+     "id": 14,
+     "prompt": "What is 7 + 8 + 9? Give the final answer as \\boxed{answer}.",
+     "answer": "24"
+    },
+    {
+     "id": 15,
+     "prompt": "What is 50 - 13 * 3? Give the final answer as \\boxed{answer}.",
+     "answer": "11"
+    },
+    {
+     "id": 16,
+     "prompt": "What is the greatest common divisor of 18 and 24? Give the final answer as \\boxed{answer}.",
+     "answer": "6"
+    }
+   ],
+   "n": 2,
+   "max_new_tokens": 256,
+   "enable_thinking": false,
+   "extract": "boxed",
+   "grade": true,
+   "backend": "vllm",
+   "seed": 0
+  },
+  "selftest": false,
+  "parallel": "single",
+  "gpus": 1,
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena5",
+  "case": "20261103-harness-test-s8-vllm-generate",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": 5,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-sonnet-5",
+   "profile": "NN_ANALYST",
+   "prompt_version": "v1"
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-142524-athena5-bhms",
+  "host": "athena5",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "gpus": [
+   0
+  ],
+  "mode": "single",
+  "n_workers": 1,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/5ba78d0532d3",
+  "commit": "5ba78d0532d38acda773e6ff39668d5e9a2bab17",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_wt/_pin/5ba78d0532d3/nnlab/tools/generate_batch.py",
+  "tool_sha256": "76ec97f4b9415572777107077217f76d26bc21c827183ba4da87102f30d67dc3",
+  "tool": "generate_batch",
+  "tool_version": "0.1.0",
+  "tool_tier": "candidate",
+  "need_gb": 6.4,
+  "submitted": "2026-11-03T14:25:24+09:00",
+  "est_end": 1793683824.3732011,
+  "worker_py": "/home/salmon940526/venvs/vllm-cu129/bin/python",
+  "backend": "vllm"
+ },
+ "state": "failed",
+ "status": {
+  "state": "failed",
+  "exit_codes": [
+   1
+  ],
+  "merge_error": false,
+  "wall_s": 25.0,
+  "gpu_hours": 0.007,
+  "n_gpus": 1,
+  "host": "athena5",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "finished": "2026-11-03T14:25:49+09:00",
+  "launcher_pid": 1468478,
+  "counters": {},
+  "labels": {},
+  "throughput": {},
+  "worker_wall_s": [
+   23.4
+  ]
+ }
+}

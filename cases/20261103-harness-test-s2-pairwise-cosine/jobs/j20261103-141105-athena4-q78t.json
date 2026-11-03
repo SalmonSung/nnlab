@@ -1,0 +1,264 @@
+{
+ "job": "j20261103-141105-athena4-q78t",
+ "spec": {
+  "tool": null,
+  "script": "/misc/home/salmon940526/nnlab/cases/20261103-harness-test-s2-pairwise-cosine/tools/pairwise_cosine.py",
+  "args": {
+   "model": "qwen3-0.6b-base",
+   "pairs": [
+    [
+     "The cat sat on the mat.",
+     "The cat sat on the mat."
+    ],
+    [
+     "Photosynthesis converts light into chemical energy.",
+     "Photosynthesis converts light into chemical energy."
+    ],
+    [
+     "The stock market fell sharply today.",
+     "The stock market fell sharply today."
+    ],
+    [
+     "She walked quietly through the old library.",
+     "She walked quietly through the old library."
+    ],
+    [
+     "Water boils at one hundred degrees Celsius.",
+     "Water boils at one hundred degrees Celsius."
+    ],
+    [
+     "The ancient castle stood on top of the hill.",
+     "The ancient castle stood on top of the hill."
+    ],
+    [
+     "He solved the equation in under a minute.",
+     "He solved the equation in under a minute."
+    ],
+    [
+     "The orchestra played a beautiful symphony.",
+     "The orchestra played a beautiful symphony."
+    ],
+    [
+     "Rain is expected tomorrow across the region.",
+     "Rain is expected tomorrow across the region."
+    ],
+    [
+     "The spacecraft entered orbit successfully.",
+     "The spacecraft entered orbit successfully."
+    ],
+    [
+     "A gentle breeze moved through the trees.",
+     "A gentle breeze moved through the trees."
+    ],
+    [
+     "The committee approved the new budget.",
+     "The committee approved the new budget."
+    ],
+    [
+     "Children laughed and played in the park.",
+     "Children laughed and played in the park."
+    ],
+    [
+     "The chef prepared a delicious three course meal.",
+     "The chef prepared a delicious three course meal."
+    ],
+    [
+     "The mountain trail was steep and narrow.",
+     "The mountain trail was steep and narrow."
+    ],
+    [
+     "The scientist recorded the experiment results carefully.",
+     "The scientist recorded the experiment results carefully."
+    ],
+    [
+     "The cat sat on the mat.",
+     "Quantum computers use qubits instead of bits."
+    ],
+    [
+     "Photosynthesis converts light into chemical energy.",
+     "The bakery sells fresh bread every morning."
+    ],
+    [
+     "The stock market fell sharply today.",
+     "He forgot his umbrella at the office."
+    ],
+    [
+     "She walked quietly through the old library.",
+     "The river flows gently toward the sea."
+    ],
+    [
+     "Water boils at one hundred degrees Celsius.",
+     "Ice melts quickly in direct sunlight."
+    ],
+    [
+     "The ancient castle stood on top of the hill.",
+     "The museum opened a new art exhibit."
+    ],
+    [
+     "He solved the equation in under a minute.",
+     "The puzzle had over a thousand pieces."
+    ],
+    [
+     "The orchestra played a beautiful symphony.",
+     "The choir rehearsed for the spring concert."
+    ],
+    [
+     "Rain is expected tomorrow across the region.",
+     "The farmer planted wheat across the field."
+    ],
+    [
+     "The spacecraft entered orbit successfully.",
+     "The satellite transmitted data back to Earth."
+    ],
+    [
+     "A gentle breeze moved through the trees.",
+     "The dog barked loudly at the mailman."
+    ],
+    [
+     "The committee approved the new budget.",
+     "The council debated the new tax policy."
+    ],
+    [
+     "Children laughed and played in the park.",
+     "The students studied late into the night."
+    ],
+    [
+     "The chef prepared a delicious three course meal.",
+     "The gardener trimmed the hedges carefully."
+    ],
+    [
+     "The mountain trail was steep and narrow.",
+     "The cave system stretched for miles underground."
+    ],
+    [
+     "The scientist recorded the experiment results carefully.",
+     "The engineer tested the bridge for stability."
+    ]
+   ],
+   "labels": [
+    "identical",
+    "identical",
+    "identical",
+    "identical",
+    "identical",
+    "identical",
+    "identical",
+    "identical",
+    "identical",
+    "identical",
+    "identical",
+    "identical",
+    "identical",
+    "identical",
+    "identical",
+    "identical",
+    "different",
+    "different",
+    "different",
+    "different",
+    "different",
+    "different",
+    "different",
+    "different",
+    "different",
+    "different",
+    "different",
+    "different",
+    "different",
+    "different",
+    "different",
+    "different"
+   ]
+  },
+  "selftest": false,
+  "parallel": "shard",
+  "gpus": "all",
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena4",
+  "case": "20261103-harness-test-s2-pairwise-cosine",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": 5,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-sonnet-5",
+   "profile": "NN_ANALYST",
+   "prompt_version": "v1"
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-141105-athena4-q78t",
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "gpus": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "mode": "shard",
+  "n_workers": 8,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/1c9cde68e3c4",
+  "commit": "1c9cde68e3c48b11889b566f62a60288671b629b",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_runs/j20261103-141105-athena4-q78t/code/pairwise_cosine.py",
+  "tool_sha256": "ffb5dd16e6e2b8a275c915a45c7fb9cf7bcdf202f5b5ffe38c2226885207113c",
+  "tool": "x:pairwise_cosine",
+  "tool_version": "0.1.0",
+  "tool_tier": "exploratory",
+  "need_gb": 3.5,
+  "submitted": "2026-11-03T14:11:05+09:00",
+  "est_end": 1793682965.3751497,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 10.6,
+  "gpu_hours": 0.0235,
+  "n_gpus": 8,
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "finished": "2026-11-03T14:11:15+09:00",
+  "launcher_pid": 824103,
+  "counters": {
+   "tokens_in": 64,
+   "items": 32
+  },
+  "labels": {},
+  "throughput": {
+   "tokens_in_per_s": 6.1
+  },
+  "worker_wall_s": [
+   8.5,
+   8.4,
+   8.4,
+   8.5,
+   8.4,
+   8.4,
+   8.3,
+   8.3
+  ]
+ }
+}

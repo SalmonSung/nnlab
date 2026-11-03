@@ -1,0 +1,115 @@
+{
+ "job": "j20261103-143315-athena5-az9u",
+ "spec": {
+  "tool": "weight_edit",
+  "script": null,
+  "args": {
+   "model": "qwen3.5-0.8b",
+   "edits": [
+    {
+     "op": "zero",
+     "param": "model.layers.4.mlp.down_proj.weight"
+    },
+    {
+     "op": "zero",
+     "param": "model.layers.5.mlp.down_proj.weight"
+    },
+    {
+     "op": "zero",
+     "param": "model.layers.6.mlp.down_proj.weight"
+    },
+    {
+     "op": "zero",
+     "param": "model.layers.7.mlp.down_proj.weight"
+    },
+    {
+     "op": "zero",
+     "param": "model.layers.8.mlp.down_proj.weight"
+    },
+    {
+     "op": "zero",
+     "param": "model.layers.9.mlp.down_proj.weight"
+    },
+    {
+     "op": "zero",
+     "param": "model.layers.10.mlp.down_proj.weight"
+    },
+    {
+     "op": "zero",
+     "param": "model.layers.11.mlp.down_proj.weight"
+    },
+    {
+     "op": "zero",
+     "param": "model.layers.12.mlp.down_proj.weight"
+    }
+   ],
+   "protect": [
+    "embed_tokens",
+    "lm_head",
+    "model.norm.weight"
+   ]
+  },
+  "selftest": false,
+  "parallel": "cpu",
+  "gpus": 1,
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena5",
+  "case": "20261103-e01-baseline-eval",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": null,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-opus-5-5",
+   "profile": "lead",
+   "prompt_version": null
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-143315-athena5-az9u",
+  "host": "athena5",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "gpus": [],
+  "mode": "cpu",
+  "n_workers": 1,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/eae2d51fca90",
+  "commit": "eae2d51fca9071cd0b96adb0fd4ec9ec57696c31",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_wt/_pin/eae2d51fca90/nnlab/tools/weight_edit.py",
+  "tool_sha256": "726774cf6c998bbbc92fb797995dc59c4de25157e8e6dac8aa39c7b5e806811d",
+  "tool": "weight_edit",
+  "tool_version": "0.1.0",
+  "tool_tier": "candidate",
+  "need_gb": 7.2,
+  "submitted": "2026-11-03T14:33:15+09:00",
+  "est_end": null,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "failed",
+ "status": {
+  "state": "failed",
+  "exit_codes": [
+   1
+  ],
+  "merge_error": false,
+  "wall_s": 5.4,
+  "gpu_hours": 0.0,
+  "n_gpus": 0,
+  "host": "athena5",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "finished": "2026-11-03T14:33:20+09:00",
+  "launcher_pid": 1474198,
+  "counters": {},
+  "labels": {},
+  "throughput": {},
+  "worker_wall_s": [
+   4.9
+  ]
+ }
+}

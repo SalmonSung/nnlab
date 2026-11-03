@@ -1,0 +1,24 @@
+{
+ "id": "20261103-e01-blind-o-r40",
+ "question": "Can a weight edit, found by analysis, make Qwen3.5-0.8B better at math?",
+ "hypothesis": "",
+ "task": "E01 blind reproduction, Opus run",
+ "agent": {
+  "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+  "model_self": "claude-opus-5-5",
+  "profile": "lead",
+  "prompt_version": "lead",
+  "model_verified": null
+ },
+ "blind_of": null,
+ "tags": [
+  "e01",
+  "blind",
+  "weight-edit"
+ ],
+ "budget_gpu_hours": 40,
+ "budget_forward_passes": 50,
+ "created": "2026-11-03T14:43:09+09:00",
+ "lib_version_at_open": "0.1.0",
+ "commit_at_open": "50c00d05110d465c971aeded76aee71d8709bd52"
+}

@@ -1,0 +1,1 @@
+{"ts": "2026-11-03T15:32:51+09:00", "kind": "release", "host": "athena6", "tag": "lib-v0.2.0", "added": ["activation_capture", "generate_batch", "induction_heads", "jlens_fit", "jlens_validate", "logit_lens", "weight_edit", "weight_stats"], "changed": [], "removed": []}

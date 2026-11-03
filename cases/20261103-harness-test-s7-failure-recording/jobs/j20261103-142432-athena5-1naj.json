@@ -1,0 +1,72 @@
+{
+ "job": "j20261103-142432-athena5-1naj",
+ "spec": {
+  "tool": null,
+  "script": "/misc/home/salmon940526/nnlab/cases/20261103-harness-test-s7-failure-recording/tools/crash_on_purpose.py",
+  "args": {},
+  "selftest": false,
+  "parallel": "single",
+  "gpus": 1,
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena5",
+  "case": "20261103-harness-test-s7-failure-recording",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": 1,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-sonnet-5",
+   "profile": "NN_ANALYST",
+   "prompt_version": "v1"
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-142432-athena5-1naj",
+  "host": "athena5",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "gpus": [
+   0
+  ],
+  "mode": "single",
+  "n_workers": 1,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/5ba78d0532d3",
+  "commit": "5ba78d0532d38acda773e6ff39668d5e9a2bab17",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_runs/j20261103-142432-athena5-1naj/code/crash_on_purpose.py",
+  "tool_sha256": "e5f78e02c4e807ec58181a78986964eb8cd5ec226c614e95f7f374e8d09e0c6d",
+  "tool": "x:crash_on_purpose",
+  "tool_version": "0.0.1",
+  "tool_tier": "exploratory",
+  "need_gb": null,
+  "submitted": "2026-11-03T14:24:32+09:00",
+  "est_end": 1793683532.5003383,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "failed",
+ "status": {
+  "state": "failed",
+  "exit_codes": [
+   1
+  ],
+  "merge_error": false,
+  "wall_s": 0.0,
+  "gpu_hours": 0.0,
+  "n_gpus": 1,
+  "host": "athena5",
+  "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "finished": "2026-11-03T14:24:32+09:00",
+  "launcher_pid": 1467674,
+  "counters": {},
+  "labels": {},
+  "throughput": {},
+  "worker_wall_s": [
+   0
+  ]
+ }
+}

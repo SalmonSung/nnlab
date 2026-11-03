@@ -1,0 +1,122 @@
+{
+ "job": "j20261103-143721-athena4-gzkr",
+ "spec": {
+  "tool": "generate_batch",
+  "script": null,
+  "args": {
+   "model": "qwen3.5-0.8b",
+   "backend": "vllm",
+   "enable_thinking": true,
+   "user_suffix": "Please reason step by step, and put your final answer within \\boxed{}.",
+   "temperature": 0.6,
+   "top_p": 0.95,
+   "top_k": 20,
+   "presence_penalty": 1.5,
+   "max_new_tokens": 256,
+   "extract": "boxed",
+   "grade": true,
+   "grader": "math_verify",
+   "gpu_memory_utilization": 0.85,
+   "keep_text": true,
+   "seed": 0,
+   "n": 1,
+   "items": [
+    {
+     "id": "t0",
+     "prompt": "What is 0+0?",
+     "answer": "0"
+    },
+    {
+     "id": "t1",
+     "prompt": "What is 1+1?",
+     "answer": "2"
+    },
+    {
+     "id": "t2",
+     "prompt": "What is 2+2?",
+     "answer": "4"
+    },
+    {
+     "id": "t3",
+     "prompt": "What is 3+3?",
+     "answer": "6"
+    }
+   ]
+  },
+  "selftest": false,
+  "parallel": "single",
+  "gpus": 1,
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena4",
+  "case": "20261103-e01-baseline-eval",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": null,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-opus-5-5",
+   "profile": "lead",
+   "prompt_version": "lead"
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-143721-athena4-gzkr",
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "gpus": [
+   0
+  ],
+  "mode": "single",
+  "n_workers": 1,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/a5a508c1b3ae",
+  "commit": "a5a508c1b3ae94c80389d068c7dd27b4a29f8b44",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_wt/_pin/a5a508c1b3ae/nnlab/tools/generate_batch.py",
+  "tool_sha256": "23539b71df082efa9a0ff1fa9682e073c85aa62b14e7b002cc771d68c31140d7",
+  "tool": "generate_batch",
+  "tool_version": "0.1.0",
+  "tool_tier": "candidate",
+  "need_gb": 6.4,
+  "submitted": "2026-11-03T14:37:21+09:00",
+  "est_end": null,
+  "worker_py": "/home/salmon940526/venvs/vllm-cu129/bin/python",
+  "backend": "vllm"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 122.1,
+  "gpu_hours": 0.0339,
+  "n_gpus": 1,
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "finished": "2026-11-03T14:39:23+09:00",
+  "launcher_pid": 832095,
+  "counters": {
+   "tokens_out": 1024,
+   "tokens_in": 132,
+   "sequences": 4,
+   "gen_seconds": 113.56
+  },
+  "labels": {
+   "backend": "vllm"
+  },
+  "throughput": {
+   "tokens_out_per_s": 8.4,
+   "tokens_out_per_s_per_gpu": 8.4,
+   "tokens_in_per_s": 1.1
+  },
+  "worker_wall_s": [
+   120.4
+  ]
+ }
+}
