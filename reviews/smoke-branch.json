@@ -1,0 +1,17 @@
+{
+ "slug": "smoke-branch",
+ "branch": "agent/smoke-branch",
+ "head": "73358c735efd51508283c1957f2aec26979785c8",
+ "tool_files": [
+  "nnlab/tools/toy_probe.py"
+ ],
+ "problems": {
+  "nnlab/tools/toy_probe.py": [
+   "toy_probe.py: candidate/validated tools need selftest(ctx)",
+   "toy_probe.py: missing tool card toy_probe.md"
+  ]
+ },
+ "uncommitted": false,
+ "checked": "2026-11-03T13:50:13+09:00",
+ "ready": false
+}

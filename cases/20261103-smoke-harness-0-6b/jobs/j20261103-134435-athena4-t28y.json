@@ -1,0 +1,96 @@
+{
+ "job": "j20261103-134435-athena4-t28y",
+ "spec": {
+  "tool": null,
+  "script": "/misc/home/salmon940526/nnlab/cases/20261103-smoke-harness-0-6b/tools/norm_profile.py",
+  "args": {
+   "model": "qwen3-0.6b-base",
+   "texts": [
+    "Item 0: the quick brown fox number 0 jumps over 0 lazy dogs.",
+    "Item 1: the quick brown fox number 1 jumps over 1 lazy dogs.",
+    "Item 2: the quick brown fox number 2 jumps over 2 lazy dogs.",
+    "Item 3: the quick brown fox number 3 jumps over 3 lazy dogs.",
+    "Item 4: the quick brown fox number 4 jumps over 4 lazy dogs.",
+    "Item 5: the quick brown fox number 5 jumps over 5 lazy dogs.",
+    "Item 6: the quick brown fox number 6 jumps over 6 lazy dogs.",
+    "Item 7: the quick brown fox number 7 jumps over 0 lazy dogs.",
+    "Item 8: the quick brown fox number 8 jumps over 1 lazy dogs.",
+    "Item 9: the quick brown fox number 9 jumps over 2 lazy dogs.",
+    "Item 10: the quick brown fox number 10 jumps over 3 lazy dogs.",
+    "Item 11: the quick brown fox number 11 jumps over 4 lazy dogs.",
+    "Item 12: the quick brown fox number 12 jumps over 5 lazy dogs.",
+    "Item 13: the quick brown fox number 13 jumps over 6 lazy dogs.",
+    "Item 14: the quick brown fox number 14 jumps over 0 lazy dogs.",
+    "Item 15: the quick brown fox number 15 jumps over 1 lazy dogs."
+   ]
+  },
+  "selftest": false,
+  "parallel": "single",
+  "gpus": 1,
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena4",
+  "case": "20261103-smoke-harness-0-6b",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": null,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-opus-5-5",
+   "profile": "lead",
+   "prompt_version": null
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-134435-athena4-t28y",
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "gpus": [
+   0
+  ],
+  "mode": "single",
+  "n_workers": 1,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/2aeb80016854",
+  "commit": "2aeb80016854b65f09fced8e7ba5b9aef5057731",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_runs/j20261103-134435-athena4-t28y/code/norm_profile.py",
+  "tool_sha256": "3f8336b6ea4b29d965f2670304a656bc31903b2034588c86dce2108d2d3cdeb9",
+  "tool": "x:norm_profile",
+  "tool_version": "0.0.1",
+  "tool_tier": "exploratory",
+  "need_gb": 3.5,
+  "submitted": "2026-11-03T13:44:35+09:00",
+  "est_end": null,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 5.7,
+  "gpu_hours": 0.0016,
+  "n_gpus": 1,
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "finished": "2026-11-03T13:44:40+09:00",
+  "launcher_pid": 818900,
+  "counters": {
+   "tokens_in": 300
+  },
+  "labels": {},
+  "throughput": {
+   "tokens_in_per_s": 52.9
+  },
+  "worker_wall_s": [
+   5.0
+  ]
+ }
+}

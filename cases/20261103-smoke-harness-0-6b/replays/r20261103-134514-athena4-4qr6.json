@@ -1,0 +1,90 @@
+{
+ "rid": "r20261103-134514-athena4-4qr6",
+ "case": "20261103-smoke-harness-0-6b",
+ "at": "pinned",
+ "host": "athena4",
+ "items": [
+  {
+   "orig": "j20261103-134409-athena4-14v6",
+   "tool": "activation_capture",
+   "submit": {
+    "status": "launched",
+    "host": "athena4",
+    "job": "j20261103-134514-athena4-4h79",
+    "gpus": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "gpu_type": "NVIDIA GeForce RTX 4090",
+    "commit": "2aeb80016854",
+    "job_dir": "/home/salmon940526/nnlab_runs/j20261103-134514-athena4-4h79",
+    "need_gb": 3.9,
+    "tool_tier": "candidate"
+   },
+   "result": {
+    "compared_values": 666,
+    "files": 2,
+    "missing_files": [],
+    "mismatches": [],
+    "n_mismatch": 0,
+    "max_rel_diff": 0.0,
+    "reproduced": true
+   }
+  },
+  {
+   "orig": "j20261103-134435-athena4-2xw6",
+   "tool": "generate_batch",
+   "submit": {
+    "status": "busy",
+    "host": "athena4",
+    "retry_after_s": 179,
+    "why": "0/8 free on athena4, need 1",
+    "occupancy": {
+     "reserved_nnlab": 8,
+     "other_user": 0,
+     "own_other": 0,
+     "unattributed_memory": 0
+    },
+    "gpu_type": "NVIDIA GeForce RTX 4090"
+   },
+   "result": {
+    "reproduced": null,
+    "why": "replay not launched: busy"
+   }
+  },
+  {
+   "orig": "j20261103-134435-athena4-t28y",
+   "tool": "x:norm_profile",
+   "submit": {
+    "status": "busy",
+    "host": "athena4",
+    "retry_after_s": 179,
+    "why": "0/8 free on athena4, need 1",
+    "occupancy": {
+     "reserved_nnlab": 8,
+     "other_user": 0,
+     "own_other": 0,
+     "unattributed_memory": 0
+    },
+    "gpu_type": "NVIDIA GeForce RTX 4090"
+   },
+   "result": {
+    "reproduced": null,
+    "why": "replay not launched: busy"
+   }
+  }
+ ],
+ "skipped": [],
+ "started": "2026-11-03T13:45:15+09:00",
+ "pending": [],
+ "checked": "2026-11-03T13:45:56+09:00",
+ "rtol": 0.0001,
+ "atol": 1e-06,
+ "all_reproduced": false
+}

@@ -1,0 +1,259 @@
+{
+ "job": "j20261103-134638-athena4-6nrw",
+ "spec": {
+  "tool": "generate_batch",
+  "script": null,
+  "args": {
+   "model": "qwen3-0.6b-base",
+   "items": [
+    {
+     "id": "q0",
+     "prompt": "What is 0+1?",
+     "answer": "1"
+    },
+    {
+     "id": "q1",
+     "prompt": "What is 1+2?",
+     "answer": "3"
+    },
+    {
+     "id": "q2",
+     "prompt": "What is 2+3?",
+     "answer": "5"
+    },
+    {
+     "id": "q3",
+     "prompt": "What is 3+4?",
+     "answer": "7"
+    },
+    {
+     "id": "q4",
+     "prompt": "What is 4+5?",
+     "answer": "9"
+    },
+    {
+     "id": "q5",
+     "prompt": "What is 5+6?",
+     "answer": "11"
+    },
+    {
+     "id": "q6",
+     "prompt": "What is 6+7?",
+     "answer": "13"
+    },
+    {
+     "id": "q7",
+     "prompt": "What is 7+8?",
+     "answer": "15"
+    },
+    {
+     "id": "q8",
+     "prompt": "What is 8+9?",
+     "answer": "17"
+    },
+    {
+     "id": "q9",
+     "prompt": "What is 9+10?",
+     "answer": "19"
+    },
+    {
+     "id": "q10",
+     "prompt": "What is 10+11?",
+     "answer": "21"
+    },
+    {
+     "id": "q11",
+     "prompt": "What is 11+12?",
+     "answer": "23"
+    },
+    {
+     "id": "q12",
+     "prompt": "What is 12+13?",
+     "answer": "25"
+    },
+    {
+     "id": "q13",
+     "prompt": "What is 13+14?",
+     "answer": "27"
+    },
+    {
+     "id": "q14",
+     "prompt": "What is 14+15?",
+     "answer": "29"
+    },
+    {
+     "id": "q15",
+     "prompt": "What is 15+16?",
+     "answer": "31"
+    },
+    {
+     "id": "q16",
+     "prompt": "What is 16+17?",
+     "answer": "33"
+    },
+    {
+     "id": "q17",
+     "prompt": "What is 17+18?",
+     "answer": "35"
+    },
+    {
+     "id": "q18",
+     "prompt": "What is 18+19?",
+     "answer": "37"
+    },
+    {
+     "id": "q19",
+     "prompt": "What is 19+20?",
+     "answer": "39"
+    },
+    {
+     "id": "q20",
+     "prompt": "What is 20+21?",
+     "answer": "41"
+    },
+    {
+     "id": "q21",
+     "prompt": "What is 21+22?",
+     "answer": "43"
+    },
+    {
+     "id": "q22",
+     "prompt": "What is 22+23?",
+     "answer": "45"
+    },
+    {
+     "id": "q23",
+     "prompt": "What is 23+24?",
+     "answer": "47"
+    },
+    {
+     "id": "q24",
+     "prompt": "What is 24+25?",
+     "answer": "49"
+    },
+    {
+     "id": "q25",
+     "prompt": "What is 25+26?",
+     "answer": "51"
+    },
+    {
+     "id": "q26",
+     "prompt": "What is 26+27?",
+     "answer": "53"
+    },
+    {
+     "id": "q27",
+     "prompt": "What is 27+28?",
+     "answer": "55"
+    },
+    {
+     "id": "q28",
+     "prompt": "What is 28+29?",
+     "answer": "57"
+    },
+    {
+     "id": "q29",
+     "prompt": "What is 29+30?",
+     "answer": "59"
+    },
+    {
+     "id": "q30",
+     "prompt": "What is 30+31?",
+     "answer": "61"
+    },
+    {
+     "id": "q31",
+     "prompt": "What is 31+32?",
+     "answer": "63"
+    }
+   ],
+   "enable_thinking": false,
+   "user_suffix": "Put the final answer in \\\\boxed{}.",
+   "max_new_tokens": 128,
+   "extract": "boxed",
+   "grade": true,
+   "batch_size": 8,
+   "n": 2
+  },
+  "selftest": false,
+  "parallel": "shard",
+  "gpus": 4,
+  "min_gpus": 4,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena4",
+  "case": "20261103-smoke-harness-0-6b",
+  "lib_ref": "2aeb80016854b65f09fced8e7ba5b9aef5057731",
+  "branch": null,
+  "est_minutes": 3,
+  "cpus": 8,
+  "agent": {
+   "role": "replay"
+  },
+  "replay_of": "j20261103-134435-athena4-2xw6",
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-134638-athena4-6nrw",
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "gpus": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "mode": "shard",
+  "n_workers": 4,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/2aeb80016854",
+  "commit": "2aeb80016854b65f09fced8e7ba5b9aef5057731",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_wt/_pin/2aeb80016854/nnlab/tools/generate_batch.py",
+  "tool_sha256": "82748fd3938b7a431ae444034e6dc3e0a2aa278bf89761e8e8f016eb18f5fd7a",
+  "tool": "generate_batch",
+  "tool_version": "0.1.0",
+  "tool_tier": "candidate",
+  "need_gb": 5.0,
+  "submitted": "2026-11-03T13:46:38+09:00",
+  "est_end": 1793681378.913651,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 11.0,
+  "gpu_hours": 0.0122,
+  "n_gpus": 4,
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "finished": "2026-11-03T13:46:49+09:00",
+  "launcher_pid": 819606,
+  "counters": {
+   "tokens_out": 7961,
+   "tokens_in": 1818,
+   "sequences": 64
+  },
+  "labels": {
+   "backend": "hf"
+  },
+  "throughput": {
+   "tokens_out_per_s": 723.0,
+   "tokens_out_per_s_per_gpu": 180.8,
+   "tokens_in_per_s": 165.1
+  },
+  "worker_wall_s": [
+   10.0,
+   9.9,
+   10.1,
+   10.1
+  ]
+ }
+}

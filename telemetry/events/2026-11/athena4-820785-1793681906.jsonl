@@ -1,0 +1,1 @@
+{"ts": "2026-11-03T13:58:26+09:00", "kind": "case", "host": "athena4", "event": "new", "case": "20261103-jlens-qwen35-feasibility", "agent": {"frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a", "model_self": "claude-opus-5-5", "profile": "lead", "prompt_version": null, "model_verified": null}}

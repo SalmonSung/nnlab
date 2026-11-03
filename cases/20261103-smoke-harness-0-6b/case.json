@@ -1,0 +1,24 @@
+{
+ "id": "20261103-smoke-harness-0-6b",
+ "question": "Does the full nnlab path work end to end (code smoke test, numbers not reported)?",
+ "hypothesis": "all mechanics succeed",
+ "task": "lead smoke test",
+ "agent": {
+  "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+  "model_self": "claude-opus-5-5",
+  "profile": "lead",
+  "prompt_version": null,
+  "model_verified": "claude-opus-5-5",
+  "model_verified_by": "lead",
+  "frame_verified": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+  "model_mismatch": false
+ },
+ "blind_of": null,
+ "tags": [
+  "smoke"
+ ],
+ "budget_gpu_hours": 1.0,
+ "created": "2026-11-03T13:44:09+09:00",
+ "lib_version_at_open": "0.1.0",
+ "commit_at_open": "2aeb80016854b65f09fced8e7ba5b9aef5057731"
+}

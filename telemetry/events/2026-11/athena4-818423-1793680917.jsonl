@@ -1,0 +1,1 @@
+{"ts": "2026-11-03T13:41:57+09:00", "kind": "submit", "host": "athena4", "status": "launched", "tool": "generate_batch", "case": null, "parallel": "single", "agent": {"frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a", "model_self": "claude-opus-5-5", "profile": "lead", "prompt_version": null}, "why": null, "job": "j20261103-134157-athena4-rfxd", "retry_after_s": null}

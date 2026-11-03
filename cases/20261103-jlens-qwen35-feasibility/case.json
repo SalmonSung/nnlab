@@ -1,0 +1,22 @@
+{
+ "id": "20261103-jlens-qwen35-feasibility",
+ "question": "Can the production Qwen3 J-lens recipe (anthropics/jacobian-lens, fp32, penultimate target, 128-token WikiText passages) be fitted on Qwen3.5-0.8B, and at what cost?",
+ "hypothesis": "jlens.from_hf auto-detects the Qwen3.5 layout; backward passes through Gated DeltaNet layers give non-zero Jacobians",
+ "task": "lead feasibility probe for the user",
+ "agent": {
+  "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+  "model_self": "claude-opus-5-5",
+  "profile": "lead",
+  "prompt_version": null,
+  "model_verified": null
+ },
+ "blind_of": null,
+ "tags": [
+  "jlens",
+  "qwen3.5"
+ ],
+ "budget_gpu_hours": 1.0,
+ "created": "2026-11-03T13:58:26+09:00",
+ "lib_version_at_open": "0.1.0",
+ "commit_at_open": "42e0e7f35c55d767b5ba725dcb38a19542cbeaee"
+}

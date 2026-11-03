@@ -1,0 +1,104 @@
+{
+ "job": "j20261103-135827-athena4-22w5",
+ "spec": {
+  "tool": null,
+  "script": "/misc/home/salmon940526/nnlab/cases/20261103-jlens-qwen35-feasibility/tools/jlens_feasibility.py",
+  "args": {
+   "model": "qwen3.5-0.8b",
+   "prompts_file": "/home/salmon940526/jlens_runs/ovn_base/src/prompts_wikitext1000.json",
+   "n_prompts": 16,
+   "target_layer": -2,
+   "dim_batch": 16
+  },
+  "selftest": false,
+  "parallel": "shard",
+  "gpus": "all",
+  "min_gpus": 1,
+  "gpu_mem_gb": null,
+  "model": null,
+  "host": "athena4",
+  "case": "20261103-jlens-qwen35-feasibility",
+  "lib_ref": null,
+  "branch": null,
+  "est_minutes": 10,
+  "cpus": 8,
+  "agent": {
+   "frame": "84ce887c-a1e7-4974-82f2-e364cdc4be8a",
+   "model_self": "claude-opus-5-5",
+   "profile": "lead",
+   "prompt_version": null
+  },
+  "replay_of": null,
+  "note": ""
+ },
+ "plan": {
+  "job": "j20261103-135827-athena4-22w5",
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "gpus": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "mode": "shard",
+  "n_workers": 8,
+  "code_root": "/home/salmon940526/nnlab_wt/_pin/42e0e7f35c55",
+  "commit": "42e0e7f35c55d767b5ba725dcb38a19542cbeaee",
+  "lib_version": "0.1.0",
+  "tool_path": "/home/salmon940526/nnlab_runs/j20261103-135827-athena4-22w5/code/jlens_feasibility.py",
+  "tool_sha256": "063c5e7543975cb1f2b60f1ab2d1deb4c332d94c19ed3ecb7f14d731b781ffef",
+  "tool": "x:jlens_feasibility",
+  "tool_version": "0.0.1",
+  "tool_tier": "exploratory",
+  "need_gb": 4.3,
+  "submitted": "2026-11-03T13:58:27+09:00",
+  "est_end": 1793682507.3323767,
+  "worker_py": "/home/salmon940526/venvs/jlens/bin/python",
+  "backend": "hf"
+ },
+ "state": "done",
+ "status": {
+  "state": "done",
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "merge_error": false,
+  "wall_s": 37.4,
+  "gpu_hours": 0.0831,
+  "n_gpus": 8,
+  "host": "athena4",
+  "gpu_type": "NVIDIA GeForce RTX 4090",
+  "finished": "2026-11-03T13:59:04+09:00",
+  "launcher_pid": 820798,
+  "counters": {
+   "tokens_in": 2048,
+   "items": 16
+  },
+  "labels": {},
+  "throughput": {
+   "tokens_in_per_s": 54.8
+  },
+  "worker_wall_s": [
+   34.5,
+   34.8,
+   34.9,
+   34.8,
+   34.5,
+   34.1,
+   34.3,
+   34.1
+  ]
+ }
+}

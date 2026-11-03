@@ -1,0 +1,188 @@
+{
+ "generated": "2026-11-03T13:47:29+09:00",
+ "by": "model",
+ "lib_version": "0.1.0",
+ "tools": [
+  {
+   "tool": "activation_capture",
+   "tier": "candidate",
+   "calls": 2,
+   "ok": 2,
+   "failed": 0,
+   "selftests": "2/2",
+   "gpu_hours": 0.104,
+   "median_wall_min": 0.18,
+   "hosts": {
+    "athena4": 1,
+    "athena5": 1
+   },
+   "last_used": "2026-11-03T13:47:19+09:00",
+   "by": {
+    "claude-opus-5-5": {
+     "calls": 2,
+     "gpu_hours": 0.045
+    }
+   }
+  },
+  {
+   "tool": "generate_batch",
+   "tier": "candidate",
+   "calls": 1,
+   "ok": 1,
+   "failed": 0,
+   "selftests": "2/4",
+   "gpu_hours": 0.035,
+   "median_wall_min": 0.18,
+   "hosts": {
+    "athena4": 1
+   },
+   "last_used": "2026-11-03T13:42:10+09:00",
+   "by": {
+    "claude-opus-5-5": {
+     "calls": 1,
+     "gpu_hours": 0.012
+    }
+   }
+  },
+  {
+   "tool": "induction_heads",
+   "tier": "candidate",
+   "calls": 0,
+   "ok": 0,
+   "failed": 0,
+   "selftests": "3/3",
+   "gpu_hours": 0.007,
+   "median_wall_min": null,
+   "hosts": {},
+   "last_used": "2026-11-03T13:40:54+09:00",
+   "by": {}
+  },
+  {
+   "tool": "logit_lens",
+   "tier": "candidate",
+   "calls": 0,
+   "ok": 0,
+   "failed": 0,
+   "selftests": "2/2",
+   "gpu_hours": 0.005,
+   "median_wall_min": null,
+   "hosts": {},
+   "last_used": "2026-11-03T13:40:54+09:00",
+   "by": {}
+  },
+  {
+   "tool": "weight_edit",
+   "tier": "candidate",
+   "calls": 0,
+   "ok": 0,
+   "failed": 0,
+   "selftests": "2/2",
+   "gpu_hours": 0.004,
+   "median_wall_min": null,
+   "hosts": {},
+   "last_used": "2026-11-03T13:40:54+09:00",
+   "by": {}
+  },
+  {
+   "tool": "x:norm_profile",
+   "tier": "exploratory",
+   "calls": 1,
+   "ok": 1,
+   "failed": 0,
+   "selftests": "0/0",
+   "gpu_hours": 0.003,
+   "median_wall_min": 0.1,
+   "hosts": {
+    "athena4": 1
+   },
+   "last_used": "2026-11-03T13:46:45+09:00",
+   "by": {
+    "claude-opus-5-5": {
+     "calls": 1,
+     "gpu_hours": 0.002
+    }
+   }
+  },
+  {
+   "tool": "weight_stats",
+   "tier": "candidate",
+   "calls": 0,
+   "ok": 0,
+   "failed": 0,
+   "selftests": "2/3",
+   "gpu_hours": 0.001,
+   "median_wall_min": null,
+   "hosts": {},
+   "last_used": "2026-11-03T13:40:50+09:00",
+   "by": {}
+  }
+ ],
+ "submits": {
+  "athena4": {
+   "launched": 16,
+   "busy": 5,
+   "rejected": 1
+  },
+  "athena5": {
+   "launched": 8
+  }
+ },
+ "top_reject_reasons": [
+  [
+   "weights 'qwen3-8b-base' not on athena4 (/tmp/salmon940526/weights); here: ['gpt2', 'qwen3-",
+   1
+  ]
+ ],
+ "releases": [],
+ "mean_days_between_releases": null,
+ "cases": {
+  "claude-opus-5-5": {
+   "n": 1,
+   "small_n": true,
+   "outcome": {
+    "success": 1
+   },
+   "success_rate": 1.0,
+   "failure_categories": {},
+   "science": {
+    "na": 1
+   },
+   "verdict_overturns": 0,
+   "gpu_hours": 0.125,
+   "exploratory_tools_written": 1
+  }
+ },
+ "replays": {
+  "claude-opus-5-5": {
+   "reproduced": 5,
+   "total": 5
+  }
+ },
+ "lessons_by_source_model": {},
+ "throughput": [
+  {
+   "tool": "generate_batch",
+   "gpu_type": "NVIDIA GeForce RTX 4090",
+   "backend": "hf",
+   "model": "claude-opus-5-5",
+   "jobs": 1,
+   "tokens_out": 7961,
+   "tokens_in": 1818,
+   "gen_tok_per_s_per_gpu": 184.3,
+   "read_tok_per_s_per_gpu": 42.1,
+   "pure_gen_tok_per_s_per_gpu": null
+  },
+  {
+   "tool": "x:norm_profile",
+   "gpu_type": "NVIDIA GeForce RTX 4090",
+   "backend": "hf",
+   "model": "claude-opus-5-5",
+   "jobs": 1,
+   "tokens_out": 0,
+   "tokens_in": 300,
+   "gen_tok_per_s_per_gpu": 0.0,
+   "read_tok_per_s_per_gpu": 52.6,
+   "pure_gen_tok_per_s_per_gpu": null
+  }
+ ]
+}

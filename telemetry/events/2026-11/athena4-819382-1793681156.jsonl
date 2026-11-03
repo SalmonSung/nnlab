@@ -1,0 +1,1 @@
+{"ts": "2026-11-03T13:45:56+09:00", "kind": "replay", "host": "athena4", "case": "20261103-smoke-harness-0-6b", "rid": "r20261103-134514-athena4-4qr6", "at": "pinned", "orig": "j20261103-134409-athena4-14v6", "job": "j20261103-134514-athena4-4h79", "tool": "activation_capture", "reproduced": true, "max_rel_diff": 0.0}
